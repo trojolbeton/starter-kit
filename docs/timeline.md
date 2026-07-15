@@ -1,0 +1,120 @@
+# Timeline Implementasi — Next Firebase Mobile Starter Kit
+
+> Update checklist ini setiap fase selesai dikerjakan.
+
+---
+
+## ✅ Fase 1 — Project Setup
+- [x] Init Next.js dengan TypeScript dan App Router
+- [x] Konfigurasi Tailwind CSS
+- [x] Konfigurasi absolute import (`@/*`)
+- [x] Konfigurasi ESLint flat config (migrated dari `next lint`)
+- [x] Konfigurasi TypeScript strict mode
+- [x] Setup `.gitignore`
+- [x] Dokumentasi environment variables
+- [x] Build berhasil, dev server berjalan di `localhost:3000`
+
+---
+
+## ⬜ Fase 2 — Firebase Foundation
+- [ ] Install Firebase SDK
+- [ ] `src/firebase/config.ts` — inisialisasi Firebase app
+- [ ] `src/firebase/auth.ts` — helper Authentication (Email + Google)
+- [ ] `src/firebase/firestore.ts` — helper CRUD Firestore
+- [ ] `src/firebase/storage.ts` — helper upload file
+
+---
+
+## ⬜ Fase 3 — Types, Constants, Utils
+- [ ] `src/types/user.ts`
+- [ ] `src/types/notification.ts`
+- [ ] `src/types/common.ts`
+- [ ] `src/constants/routes.ts`
+- [ ] `src/constants/messages.ts`
+- [ ] `src/utils/handleError.ts`
+- [ ] `src/utils/formatDate.ts`
+- [ ] `src/utils/cn.ts`
+- [ ] `src/lib/validations.ts`
+
+---
+
+## ⬜ Fase 4 — State Management
+- [ ] `src/store/authStore.ts`
+- [ ] `src/store/uiStore.ts`
+- [ ] `src/store/appStore.ts`
+
+---
+
+## ⬜ Fase 5 — Service Layer
+- [ ] `src/services/userService.ts`
+- [ ] `src/services/profileService.ts`
+- [ ] `src/services/notificationService.ts`
+
+---
+
+## ⬜ Fase 6 — UI Components
+- [ ] `src/components/ui/Button.tsx`
+- [ ] `src/components/ui/Input.tsx`
+- [ ] `src/components/ui/Avatar.tsx`
+- [ ] `src/components/ui/Badge.tsx`
+- [ ] `src/components/ui/Card.tsx`
+- [ ] `src/components/ui/Spinner.tsx`
+- [ ] `src/components/layout/MobileContainer.tsx`
+- [ ] `src/components/layout/BottomNavigation.tsx`
+- [ ] `src/components/layout/Header.tsx`
+- [ ] `src/components/forms/LoginForm.tsx`
+- [ ] `src/components/forms/RegisterForm.tsx`
+- [ ] `src/components/forms/EditProfileForm.tsx`
+- [ ] `src/components/shared/NotificationItem.tsx`
+- [ ] `src/components/shared/EmptyState.tsx`
+- [ ] `src/components/shared/ErrorBoundary.tsx`
+
+---
+
+## ⬜ Fase 7 — Hooks
+- [ ] `src/hooks/useAuth.ts`
+- [ ] `src/hooks/useProfile.ts`
+- [ ] `src/hooks/useNotification.ts`
+
+---
+
+## ⬜ Fase 8 — Pages
+- [ ] `src/app/(auth)/login/page.tsx`
+- [ ] `src/app/(auth)/register/page.tsx`
+- [ ] `src/app/(dashboard)/layout.tsx`
+- [ ] `src/app/(dashboard)/page.tsx`
+- [ ] `src/app/(dashboard)/profile/page.tsx`
+- [ ] `src/app/(dashboard)/notification/page.tsx`
+- [ ] `src/app/(dashboard)/settings/page.tsx`
+
+---
+
+## ⬜ Fase 9 — Route Protection
+- [ ] `src/middleware.ts`
+
+---
+
+## ⬜ Fase 10 — Polish & Verifikasi
+- [ ] Build production berhasil
+- [ ] 0 TypeScript errors
+- [ ] 0 ESLint errors
+- [ ] Tampilan mobile 430px verified
+
+---
+
+## Progress
+
+| Fase | Status | Keterangan |
+|------|--------|------------|
+| Fase 1 — Project Setup | ✅ Selesai | Build OK, dev server running |
+| Fase 2 — Firebase Foundation | ⬜ Belum | - |
+| Fase 3 — Types, Constants, Utils | ⬜ Belum | - |
+| Fase 4 — State Management | ⬜ Belum | - |
+| Fase 5 — Service Layer | ⬜ Belum | - |
+| Fase 6 — UI Components | ⬜ Belum | - |
+| Fase 7 — Hooks | ⬜ Belum | - |
+| Fase 8 — Pages | ⬜ Belum | - |
+| Fase 9 — Route Protection | ⬜ Belum | - |
+| Fase 10 — Polish & Verifikasi | ⬜ Belum | - |
+
+**Progress: 1 / 10 Fase selesai**
