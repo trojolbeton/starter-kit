@@ -25,16 +25,16 @@
 
 ---
 
-## ⬜ Fase 3 — Types, Constants, Utils
-- [ ] `src/types/user.ts`
-- [ ] `src/types/notification.ts`
-- [ ] `src/types/common.ts`
-- [ ] `src/constants/routes.ts`
-- [ ] `src/constants/messages.ts`
-- [ ] `src/utils/handleError.ts`
-- [ ] `src/utils/formatDate.ts`
-- [ ] `src/utils/cn.ts`
-- [ ] `src/lib/validations.ts`
+## ✅ Fase 3 — Types, Constants, Utils
+- [x] `src/types/user.ts`
+- [x] `src/types/notification.ts`
+- [x] `src/types/common.ts`
+- [x] `src/constants/routes.ts`
+- [x] `src/constants/messages.ts`
+- [x] `src/utils/handleError.ts`
+- [x] `src/utils/formatDate.ts`
+- [x] `src/utils/cn.ts`
+- [x] `src/lib/validations.ts`
 
 ---
 
@@ -108,7 +108,7 @@
 |------|--------|------------|
 | Fase 1 — Project Setup | ✅ Selesai | Build OK, dev server running |
 | Fase 2 — Firebase Foundation | ✅ Selesai | config, auth, firestore, storage |
-| Fase 3 — Types, Constants, Utils | ⬜ Belum | - |
+| Fase 3 — Types, Constants, Utils | ✅ Selesai | types, constants, utils, validations |
 | Fase 4 — State Management | ⬜ Belum | - |
 | Fase 5 — Service Layer | ⬜ Belum | - |
 | Fase 6 — UI Components | ⬜ Belum | - |
@@ -117,4 +117,4 @@
 | Fase 9 — Route Protection | ⬜ Belum | - |
 | Fase 10 — Polish & Verifikasi | ⬜ Belum | - |
 
-**Progress: 2 / 10 Fase selesai**
+**Progress: 3 / 10 Fase selesai**
