@@ -45,10 +45,10 @@
 
 ---
 
-## ⬜ Fase 5 — Service Layer
-- [ ] `src/services/userService.ts`
-- [ ] `src/services/profileService.ts`
-- [ ] `src/services/notificationService.ts`
+## ✅ Fase 5 — Service Layer
+- [x] `src/services/userService.ts`
+- [x] `src/services/profileService.ts`
+- [x] `src/services/notificationService.ts`
 
 ---
 
@@ -110,11 +110,11 @@
 | Fase 2 — Firebase Foundation | ✅ Selesai | config, auth, firestore, storage |
 | Fase 3 — Types, Constants, Utils | ✅ Selesai | types, constants, utils, validations |
 | Fase 4 — State Management | ✅ Selesai | authStore, uiStore, appStore |
-| Fase 5 — Service Layer | ⬜ Belum | - |
+| Fase 5 — Service Layer | ✅ Selesai | userService, profileService, notificationService |
 | Fase 6 — UI Components | ⬜ Belum | - |
 | Fase 7 — Hooks | ⬜ Belum | - |
 | Fase 8 — Pages | ⬜ Belum | - |
 | Fase 9 — Route Protection | ⬜ Belum | - |
 | Fase 10 — Polish & Verifikasi | ⬜ Belum | - |
 
-**Progress: 4 / 10 Fase selesai**
+**Progress: 5 / 10 Fase selesai**
