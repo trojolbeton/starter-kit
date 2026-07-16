@@ -1,66 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { onAuthStateChanged } from "firebase/auth";
-import { auth } from "@/firebase/config";
 import {
   loginWithEmail,
   loginWithGoogle,
   logout,
   registerWithEmail,
+  updateUserProfile,
 } from "@/firebase/auth";
 import { userService } from "@/services/userService";
 import { useAuthStore } from "@/store/authStore";
 import { getErrorMessage } from "@/utils/handleError";
-import { User } from "@/types/user";
 import { LoginFormData, RegisterFormData } from "@/lib/validations";
+import { User } from "@/types/user";
 
 interface UseAuthReturn {
   user: User | null;
   isAuthenticated: boolean;
-  loading: boolean;
+  isReady: boolean;
   login: (data: LoginFormData) => Promise<void>;
   loginGoogle: () => Promise<void>;
   register: (data: RegisterFormData) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
+/**
+ * useAuth — hook untuk aksi auth (login, register, logout).
+ *
+ * onAuthStateChanged sudah dipindah ke AuthProvider (src/providers/AuthProvider.tsx)
+ * supaya hanya ada satu listener aktif di seluruh aplikasi.
+ * Hook ini hanya membaca state dari Zustand store dan menyediakan fungsi aksi.
+ */
 export const useAuth = (): UseAuthReturn => {
-  const { user, isAuthenticated, setUser, clearUser } = useAuthStore();
-  const [loading, setLoading] = useState(true);
-
-  // Pantau perubahan auth state dari Firebase
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser) {
-        // Ambil data user dari Firestore jika ada
-        const firestoreUser = await userService.getById(firebaseUser.uid).catch(() => null);
-        if (firestoreUser) {
-          setUser(firestoreUser);
-        } else {
-          // Fallback: buat objek User minimal dari Firebase Auth
-          // createdAt/updatedAt akan diisi Firestore serverTimestamp saat create
-          await userService.create(firebaseUser.uid, {
-            email: firebaseUser.email ?? "",
-            displayName: firebaseUser.displayName ?? "",
-            photoURL: firebaseUser.photoURL ?? null,
-            role: "user",
-          });
-          const newUser = await userService.getById(firebaseUser.uid).catch(() => null);
-          if (newUser) setUser(newUser);
-        }
-      } else {
-        clearUser();
-      }
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, [setUser, clearUser]);
+  const { user, isAuthenticated, isReady, setUser } = useAuthStore();
 
   const login = async (data: LoginFormData): Promise<void> => {
     try {
       await loginWithEmail(data.email, data.password);
+      // AuthProvider akan menangkap onAuthStateChanged dan update store
     } catch (error) {
       throw new Error(getErrorMessage(error));
     }
@@ -81,6 +57,10 @@ export const useAuth = (): UseAuthReturn => {
           role: "user",
         });
       }
+
+      // Update store langsung supaya UI tidak perlu tunggu listener berikutnya
+      const firestoreUser = await userService.getById(firebaseUser.uid).catch(() => null);
+      if (firestoreUser) setUser(firestoreUser);
     } catch (error) {
       throw new Error(getErrorMessage(error));
     }
@@ -91,12 +71,20 @@ export const useAuth = (): UseAuthReturn => {
       const credential = await registerWithEmail(data.email, data.password);
       const { user: firebaseUser } = credential;
 
+      // Set displayName di Firebase Auth agar konsisten dengan Firestore
+      await updateUserProfile(firebaseUser, data.displayName);
+
+      // Buat dokumen user di Firestore
       await userService.create(firebaseUser.uid, {
         email: data.email,
         displayName: data.displayName,
         photoURL: null,
         role: "user",
       });
+
+      // Update store langsung supaya UI tidak perlu tunggu listener berikutnya
+      const firestoreUser = await userService.getById(firebaseUser.uid).catch(() => null);
+      if (firestoreUser) setUser(firestoreUser);
     } catch (error) {
       throw new Error(getErrorMessage(error));
     }
@@ -104,12 +92,12 @@ export const useAuth = (): UseAuthReturn => {
 
   const signOut = async (): Promise<void> => {
     try {
+      // Cukup panggil logout() — AuthProvider menangkap event dan clearUser() otomatis
       await logout();
-      clearUser();
     } catch (error) {
       throw new Error(getErrorMessage(error));
     }
   };
 
-  return { user, isAuthenticated, loading, login, loginGoogle, register, signOut };
+  return { user, isAuthenticated, isReady, login, loginGoogle, register, signOut };
 };

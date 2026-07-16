@@ -102,6 +102,19 @@
 
 ---
 
+## ✅ Fase 11 — User & Auth Hardening
+
+- [x] `src/providers/AuthProvider.tsx` — single `onAuthStateChanged` listener, mencegah multiple listener
+- [x] `src/store/authStore.ts` — tambah `isReady` untuk global loading state
+- [x] `src/hooks/useAuth.ts` — hapus listener lokal, fix `displayName` saat register, sederhanakan `signOut`
+- [x] `src/app/layout.tsx` — tambah `<AuthProvider>` wrapper di root
+- [x] `src/app/(dashboard)/layout.tsx` — AuthGuard gunakan `isReady` dari store
+- [x] `src/app/(auth)/layout.tsx` — GuestGuard cegah user login akses halaman auth
+- [x] `src/middleware.ts` — disederhanakan jadi pass-through (guard ada di layout level)
+- [x] `src/app/(dashboard)/settings/page.tsx` — loading state lokal untuk tombol logout
+
+---
+
 ## Progress
 
 | Fase | Status | Keterangan |
@@ -116,5 +129,6 @@
 | Fase 8 — Pages | ✅ Selesai | login, register, dashboard, profile, notification, settings |
 | Fase 9 — Route Protection | ✅ Selesai | middleware.ts |
 | Fase 10 — Polish & Verifikasi | ✅ Selesai | Build OK, 0 TS errors, 0 ESLint errors |
+| Fase 11 — User & Auth Hardening | ✅ Selesai | AuthProvider, isReady, fix register, fix logout |
 
-**Progress: 10 / 10 Fase selesai 🎉**
+**Progress: 11 / 11 Fase selesai 🎉**

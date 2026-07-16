@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/useAuth";
+import { useState } from "react";
 import { ROUTES } from "@/constants/routes";
 
 interface SettingsRowProps {
@@ -38,11 +39,19 @@ const SettingsRow = ({ label, description, action, onClick }: SettingsRowProps) 
 
 export default function SettingsPage() {
   const router = useRouter();
-  const { user, signOut, loading } = useAuth();
+  const { user, signOut } = useAuth();
+  const [loading, setLoading] = useState(false);
 
   const handleLogout = async () => {
-    await signOut();
-    router.replace(ROUTES.LOGIN);
+    setLoading(true);
+    try {
+      await signOut();
+      // AuthGuard di dashboard layout otomatis redirect ke login
+      // saat isAuthenticated menjadi false
+      router.replace(ROUTES.LOGIN);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

@@ -3,11 +3,11 @@ export const ROUTES = {
   LOGIN: "/login",
   REGISTER: "/register",
 
-  // Dashboard
+  // Dashboard — route group (dashboard) tidak menjadi bagian URL
   HOME: "/dashboard",
-  PROFILE: "/dashboard/profile",
-  NOTIFICATION: "/dashboard/notification",
-  SETTINGS: "/dashboard/settings",
+  PROFILE: "/profile",
+  NOTIFICATION: "/notification",
+  SETTINGS: "/settings",
 } as const;
 
 export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES];
