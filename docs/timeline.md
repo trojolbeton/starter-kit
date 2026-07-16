@@ -52,22 +52,22 @@
 
 ---
 
-## ⬜ Fase 6 — UI Components
-- [ ] `src/components/ui/Button.tsx`
-- [ ] `src/components/ui/Input.tsx`
-- [ ] `src/components/ui/Avatar.tsx`
-- [ ] `src/components/ui/Badge.tsx`
-- [ ] `src/components/ui/Card.tsx`
-- [ ] `src/components/ui/Spinner.tsx`
-- [ ] `src/components/layout/MobileContainer.tsx`
-- [ ] `src/components/layout/BottomNavigation.tsx`
-- [ ] `src/components/layout/Header.tsx`
-- [ ] `src/components/forms/LoginForm.tsx`
-- [ ] `src/components/forms/RegisterForm.tsx`
-- [ ] `src/components/forms/EditProfileForm.tsx`
-- [ ] `src/components/shared/NotificationItem.tsx`
-- [ ] `src/components/shared/EmptyState.tsx`
-- [ ] `src/components/shared/ErrorBoundary.tsx`
+## ✅ Fase 6 — UI Components
+- [x] `src/components/ui/Button.tsx`
+- [x] `src/components/ui/Input.tsx`
+- [x] `src/components/ui/Avatar.tsx`
+- [x] `src/components/ui/Badge.tsx`
+- [x] `src/components/ui/Card.tsx`
+- [x] `src/components/ui/Spinner.tsx`
+- [x] `src/components/layout/MobileContainer.tsx`
+- [x] `src/components/layout/BottomNavigation.tsx`
+- [x] `src/components/layout/Header.tsx`
+- [x] `src/components/forms/LoginForm.tsx`
+- [x] `src/components/forms/RegisterForm.tsx`
+- [x] `src/components/forms/EditProfileForm.tsx`
+- [x] `src/components/shared/NotificationItem.tsx`
+- [x] `src/components/shared/EmptyState.tsx`
+- [x] `src/components/shared/ErrorBoundary.tsx`
 
 ---
 
@@ -111,10 +111,10 @@
 | Fase 3 — Types, Constants, Utils | ✅ Selesai | types, constants, utils, validations |
 | Fase 4 — State Management | ✅ Selesai | authStore, uiStore, appStore |
 | Fase 5 — Service Layer | ✅ Selesai | userService, profileService, notificationService |
-| Fase 6 — UI Components | ⬜ Belum | - |
+| Fase 6 — UI Components | ✅ Selesai | 15 komponen (ui, layout, forms, shared) |
 | Fase 7 — Hooks | ⬜ Belum | - |
 | Fase 8 — Pages | ⬜ Belum | - |
 | Fase 9 — Route Protection | ⬜ Belum | - |
 | Fase 10 — Polish & Verifikasi | ⬜ Belum | - |
 
-**Progress: 5 / 10 Fase selesai**
+**Progress: 6 / 10 Fase selesai**
