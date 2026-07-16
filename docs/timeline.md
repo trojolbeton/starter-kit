@@ -38,10 +38,10 @@
 
 ---
 
-## ⬜ Fase 4 — State Management
-- [ ] `src/store/authStore.ts`
-- [ ] `src/store/uiStore.ts`
-- [ ] `src/store/appStore.ts`
+## ✅ Fase 4 — State Management
+- [x] `src/store/authStore.ts`
+- [x] `src/store/uiStore.ts`
+- [x] `src/store/appStore.ts`
 
 ---
 
@@ -109,7 +109,7 @@
 | Fase 1 — Project Setup | ✅ Selesai | Build OK, dev server running |
 | Fase 2 — Firebase Foundation | ✅ Selesai | config, auth, firestore, storage |
 | Fase 3 — Types, Constants, Utils | ✅ Selesai | types, constants, utils, validations |
-| Fase 4 — State Management | ⬜ Belum | - |
+| Fase 4 — State Management | ✅ Selesai | authStore, uiStore, appStore |
 | Fase 5 — Service Layer | ⬜ Belum | - |
 | Fase 6 — UI Components | ⬜ Belum | - |
 | Fase 7 — Hooks | ⬜ Belum | - |
@@ -117,4 +117,4 @@
 | Fase 9 — Route Protection | ⬜ Belum | - |
 | Fase 10 — Polish & Verifikasi | ⬜ Belum | - |
 
-**Progress: 3 / 10 Fase selesai**
+**Progress: 4 / 10 Fase selesai**

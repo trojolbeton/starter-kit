@@ -23,7 +23,8 @@
     "react-dom": "^19.2.7",
     "react-hook-form": "^7.57.0",
     "typescript": "^5.9.3",
-    "zod": "^3.25.67"
+    "zod": "^3.25.67",
+    "zustand": "^5.0.6"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.64.0",
