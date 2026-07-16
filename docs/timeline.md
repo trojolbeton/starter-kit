@@ -16,12 +16,12 @@
 
 ---
 
-## ⬜ Fase 2 — Firebase Foundation
-- [ ] Install Firebase SDK
-- [ ] `src/firebase/config.ts` — inisialisasi Firebase app
-- [ ] `src/firebase/auth.ts` — helper Authentication (Email + Google)
-- [ ] `src/firebase/firestore.ts` — helper CRUD Firestore
-- [ ] `src/firebase/storage.ts` — helper upload file
+## ✅ Fase 2 — Firebase Foundation
+- [x] Install Firebase SDK
+- [x] `src/firebase/config.ts` — inisialisasi Firebase app
+- [x] `src/firebase/auth.ts` — helper Authentication (Email + Google)
+- [x] `src/firebase/firestore.ts` — helper CRUD Firestore
+- [x] `src/firebase/storage.ts` — helper upload file
 
 ---
 
@@ -107,7 +107,7 @@
 | Fase | Status | Keterangan |
 |------|--------|------------|
 | Fase 1 — Project Setup | ✅ Selesai | Build OK, dev server running |
-| Fase 2 — Firebase Foundation | ⬜ Belum | - |
+| Fase 2 — Firebase Foundation | ✅ Selesai | config, auth, firestore, storage |
 | Fase 3 — Types, Constants, Utils | ⬜ Belum | - |
 | Fase 4 — State Management | ⬜ Belum | - |
 | Fase 5 — Service Layer | ⬜ Belum | - |
@@ -117,4 +117,4 @@
 | Fase 9 — Route Protection | ⬜ Belum | - |
 | Fase 10 — Polish & Verifikasi | ⬜ Belum | - |
 
-**Progress: 1 / 10 Fase selesai**
+**Progress: 2 / 10 Fase selesai**
