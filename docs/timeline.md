@@ -115,6 +115,68 @@
 
 ---
 
+## 🔲 Fase 12 — UX Polish
+
+Menyempurnakan pengalaman pengguna dengan komponen dan halaman pendukung yang belum ada.
+
+- [ ] `src/components/ui/Toast.tsx` — komponen toast/snackbar untuk feedback aksi (sukses, error, info)
+- [ ] `src/store/uiStore.ts` — tambah state untuk toast (message, type, visible)
+- [ ] `src/hooks/useToast.ts` — hook untuk memunculkan toast
+- [ ] `src/components/ui/Skeleton.tsx` — loading skeleton untuk list dan card
+- [ ] `src/app/(auth)/forgot-password/page.tsx` — halaman lupa password
+- [ ] `src/app/not-found.tsx` — halaman 404 custom
+- [ ] `src/app/error.tsx` — halaman error global
+
+---
+
+## 🔲 Fase 13 — Upload Avatar
+
+Mengintegrasikan Firebase Storage dengan halaman Profile untuk upload foto profil.
+
+- [ ] `src/components/ui/ImageUpload.tsx` — komponen input upload gambar dengan preview
+- [ ] `src/hooks/useProfile.ts` — update hook untuk mendukung upload avatar via Storage
+- [ ] `src/app/(dashboard)/profile/page.tsx` — tambah UI upload avatar
+- [ ] `firestore.rules` — update rules untuk storage jika diperlukan
+
+---
+
+## 🔲 Fase 14 — Settings Lanjutan
+
+Menyelesaikan fitur Settings yang disebutkan di PRD namun belum diimplementasi.
+
+- [ ] `src/store/uiStore.ts` — tambah state `theme` (light/dark) dan `language` (id/en)
+- [ ] `src/hooks/useSettings.ts` — hook untuk baca dan ubah preferensi theme & bahasa
+- [ ] `src/app/(dashboard)/settings/page.tsx` — tambah toggle Dark Mode dan pilihan bahasa
+- [ ] `src/app/layout.tsx` — terapkan class dark mode dari store
+
+---
+
+## 🔲 Fase 15 — PWA Support
+
+Menjadikan aplikasi installable dan bisa digunakan secara offline (Roadmap v1.1).
+
+- [ ] `public/manifest.json` — web app manifest (nama, icon, theme color)
+- [ ] `public/icons/` — icon set untuk berbagai ukuran (192x192, 512x512)
+- [ ] `next.config.ts` — konfigurasi PWA (next-pwa atau custom service worker)
+- [ ] `src/app/layout.tsx` — tambah meta tag PWA
+- [ ] Verifikasi Lighthouse PWA score
+
+---
+
+## 🔲 Fase 16 — Admin Panel & Role Management (Opsional — v2.0)
+
+Fondasi untuk multi-role user dan admin panel (Roadmap v2.0).
+
+- [ ] `src/types/user.ts` — tambah field `role: "user" | "admin"`
+- [ ] `src/services/adminService.ts` — service untuk operasi admin (getAll users, dll)
+- [ ] `src/app/(admin)/` — route group terpisah untuk admin panel
+- [ ] `src/app/(admin)/layout.tsx` — AdminGuard: hanya role admin yang bisa akses
+- [ ] `src/app/(admin)/users/page.tsx` — halaman manajemen user
+- [ ] `firestore.rules` — update rules untuk admin access
+- [ ] `src/middleware.ts` — tambah proteksi route admin
+
+---
+
 ## Progress
 
 | Fase | Status | Keterangan |
@@ -130,5 +192,10 @@
 | Fase 9 — Route Protection | ✅ Selesai | middleware.ts |
 | Fase 10 — Polish & Verifikasi | ✅ Selesai | Build OK, 0 TS errors, 0 ESLint errors |
 | Fase 11 — User & Auth Hardening | ✅ Selesai | AuthProvider, isReady, fix register, fix logout |
+| Fase 12 — UX Polish | 🔲 Belum | Toast, Skeleton, Forgot Password, Error pages |
+| Fase 13 — Upload Avatar | 🔲 Belum | Firebase Storage integration di UI |
+| Fase 14 — Settings Lanjutan | 🔲 Belum | Dark Mode, Language preference |
+| Fase 15 — PWA Support | 🔲 Belum | manifest, service worker, offline cache |
+| Fase 16 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel |
 
-**Progress: 11 / 11 Fase selesai 🎉**
+**Progress: 11 / 16 Fase selesai**
