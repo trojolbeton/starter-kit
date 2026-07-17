@@ -11,6 +11,7 @@ export const ROUTES = {
   SETTINGS: "/settings",
 
   // Admin — route group (admin) tidak menjadi bagian URL
+  ADMIN_LOGIN: "/admin/login",
   ADMIN_USERS: "/admin/users",
   ADMIN_THEME: "/admin/theme",
 } as const;

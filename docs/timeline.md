@@ -225,6 +225,23 @@ Fondasi untuk multi-role user dan admin panel (Roadmap v2.0). Termasuk color pic
 
 ---
 
+## ✅ Fase 19 — Admin Panel Web Terpisah
+
+Mengubah admin panel dari mobile layout menjadi tampilan web desktop-first yang benar-benar terpisah, dengan halaman login khusus admin, sidebar navigasi, dan layout tabel.
+
+- [x] `src/app/(admin)/admin/login/page.tsx` — halaman login admin (desktop centered, pakai Firebase Auth yang sama)
+- [x] `src/components/admin/AdminSidebar.tsx` — sidebar navigasi dengan link Users & Theme, user info, dan tombol logout/back to app
+- [x] `src/app/(admin)/layout.tsx` — revisi total: desktop-first (sidebar + main content), `/admin/login` dikecualikan dari AdminGuard dan sidebar
+- [x] `src/app/(admin)/admin/users/page.tsx` — ganti list card mobile ke tabel desktop dengan header kolom
+- [x] `src/app/(admin)/admin/theme/page.tsx` — layout 2-kolom (color picker + shade kiri, component preview + save kanan)
+- [x] `src/constants/routes.ts` — tambah `ADMIN_LOGIN` route
+- [x] `src/constants/i18n.ts` — tambah 36 key terjemahan admin (id + en)
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+> **Akses admin:** `/admin/login` untuk masuk, otomatis redirect ke `/admin/users` jika sudah login sebagai admin. User non-admin diarahkan ke `/dashboard`.
+
+---
+
 ## Progress
 
 | Fase | Status | Keterangan |
@@ -247,5 +264,6 @@ Fondasi untuk multi-role user dan admin panel (Roadmap v2.0). Termasuk color pic
 | Fase 16 — PWA Support | ✅ Selesai | manifest.json, icons, service worker, meta tag PWA |
 | Fase 17 — Theme Color Foundation | ✅ Selesai | tailwind.config.ts + globals.css pakai CSS variables |
 | Fase 18 — Admin Panel (opsional) | ✅ Selesai | AdminGuard, Users Management, Theme Editor, ThemeProvider update |
+| Fase 19 — Admin Panel Web Terpisah | ✅ Selesai | Login khusus admin, sidebar navigasi, layout desktop, tabel users |
 
-**Progress: 18 / 18 Fase selesai**
+**Progress: 19 / 19 Fase selesai**

@@ -1,38 +1,46 @@
 "use client";
 
 import { useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/authStore";
-import { MobileContainer } from "@/components/layout/MobileContainer";
+import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { Spinner } from "@/components/ui/Spinner";
 import { ROUTES } from "@/constants/routes";
 
 /**
- * AdminGuard — hanya user dengan role "admin" yang dapat mengakses halaman ini.
- * Redirect ke dashboard jika sudah login tapi bukan admin,
- * redirect ke login jika belum login.
+ * Admin layout — desktop-first, sidebar kiri + konten utama.
+ * Halaman /admin/login dikecualikan dari guard dan sidebar.
  */
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
   const { user, isAuthenticated, isReady } = useAuthStore();
 
+  const isLoginPage = pathname === ROUTES.ADMIN_LOGIN;
+
   useEffect(() => {
+    if (isLoginPage) return;
     if (!isReady) return;
 
     if (!isAuthenticated) {
-      router.replace(ROUTES.LOGIN);
+      router.replace(ROUTES.ADMIN_LOGIN);
       return;
     }
 
     if (user?.role !== "admin") {
       router.replace(ROUTES.HOME);
     }
-  }, [isReady, isAuthenticated, user, router]);
+  }, [isReady, isAuthenticated, user, router, isLoginPage]);
 
-  // Tampilkan loading spinner saat AuthProvider masih cek auth state
+  // Halaman login: tampilkan tanpa sidebar
+  if (isLoginPage) {
+    return <>{children}</>;
+  }
+
+  // Loading saat AuthProvider masih cek auth state
   if (!isReady) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-white dark:bg-gray-900">
+      <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-gray-950">
         <Spinner size="lg" className="text-gray-400 dark:text-gray-500" />
       </div>
     );
@@ -41,8 +49,16 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   if (!isAuthenticated || user?.role !== "admin") return null;
 
   return (
-    <MobileContainer>
-      <main className="min-h-screen pb-8">{children}</main>
-    </MobileContainer>
+    <div className="flex h-screen overflow-hidden bg-gray-50 dark:bg-gray-950">
+      {/* Sidebar */}
+      <AdminSidebar />
+
+      {/* Main content */}
+      <div className="flex flex-1 flex-col overflow-hidden">
+        <main className="flex-1 overflow-y-auto p-8">
+          {children}
+        </main>
+      </div>
+    </div>
   );
 }
