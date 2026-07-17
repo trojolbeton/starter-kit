@@ -179,15 +179,18 @@ Menambahkan dukungan multi-bahasa (Indonesia dan Inggris) yang dapat diubah dari
 
 ---
 
-## 🔲 Fase 16 — PWA Support
+## ✅ Fase 16 — PWA Support
 
 Menjadikan aplikasi installable dan bisa digunakan secara offline (Roadmap v1.1).
 
-- [ ] `public/manifest.json` — web app manifest (nama, icon, theme color)
-- [ ] `public/icons/` — icon set untuk berbagai ukuran (192x192, 512x512)
-- [ ] `next.config.ts` — konfigurasi PWA (next-pwa atau custom service worker)
-- [ ] `src/app/layout.tsx` — tambah meta tag PWA
-- [ ] Verifikasi Lighthouse PWA score
+- [x] `public/manifest.json` — web app manifest (nama, icon, theme color)
+- [x] `public/icons/` — icon set placeholder 192x192 dan 512x512 (biru primary)
+- [x] `next.config.ts` — konfigurasi PWA dengan `@ducanh2912/next-pwa` (service worker di-generate otomatis saat build)
+- [x] `src/app/layout.tsx` — tambah meta manifest dan apple-web-app meta tag
+- [x] `.gitignore` — exclude file PWA yang di-generate (sw.js, workbox-*, swe-worker-*)
+- [x] Build berhasil, service worker ter-generate di `public/sw.js`
+
+> **Catatan:** Icon placeholder perlu diganti dengan icon aplikasi yang sesungguhnya sebelum deploy ke production. Verifikasi Lighthouse score dilakukan setelah deploy.
 
 ---
 
@@ -238,8 +241,8 @@ Fondasi untuk multi-role user dan admin panel (Roadmap v2.0). Termasuk color pic
 | Fase 13 — Settings Lanjutan | ✅ Selesai | Dark Mode toggle, Language preference, persist localStorage |
 | Fase 14 — Dark Mode UI Consistency | ✅ Selesai | dark: variant di semua halaman & komponen, panduan di aturan.md |
 | Fase 15 — Internasionalisasi (i18n) | ✅ Selesai | i18n.ts, useTranslation, semua halaman & komponen, aturan di aturan.md |
-| Fase 16 — PWA Support | 🔲 Belum | manifest, service worker, offline cache |
+| Fase 16 — PWA Support | ✅ Selesai | manifest.json, icons, service worker, meta tag PWA |
 | Fase 17 — Theme Color Foundation | 🔲 Belum | CSS variables untuk warna primary, persiapan sebelum admin panel |
 | Fase 18 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel, color picker tema |
 
-**Progress: 15 / 18 Fase selesai**
+**Progress: 16 / 18 Fase selesai**

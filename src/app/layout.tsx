@@ -7,6 +7,12 @@ import { ToastContainer } from "@/components/ui/Toast";
 export const metadata: Metadata = {
   title: "Next Firebase Mobile Starter Kit",
   description: "Mobile-first starter kit dengan Next.js dan Firebase",
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "StarterKit",
+  },
 };
 
 export default function RootLayout({
