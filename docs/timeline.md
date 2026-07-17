@@ -191,15 +191,29 @@ Menjadikan aplikasi installable dan bisa digunakan secara offline (Roadmap v1.1)
 
 ---
 
-## 🔲 Fase 17 — Admin Panel & Role Management (Opsional — v2.0)
+## 🔲 Fase 17 — Theme Color Foundation
 
-Fondasi untuk multi-role user dan admin panel (Roadmap v2.0).
+Menyiapkan fondasi agar warna tema aplikasi dapat diubah secara dinamis (runtime) tanpa rebuild, sebagai persiapan sebelum Admin Panel dibangun.
+
+Pendekatan: warna `primary` di Tailwind diarahkan ke CSS custom properties (`--color-primary-*`) sehingga nanti admin panel cukup mengubah nilai variabel tersebut di `<html>` style tanpa menyentuh komponen yang sudah ada.
+
+- [ ] `tailwind.config.ts` — ubah warna `primary` agar merujuk ke CSS variables (`var(--color-primary-*)`)
+- [ ] `src/app/globals.css` — definisikan nilai default CSS variables untuk warna primary (light + dark)
+- [ ] Verifikasi build dan tampilan tidak berubah dari sebelumnya
+
+---
+
+## 🔲 Fase 18 — Admin Panel & Role Management (Opsional — v2.0)
+
+Fondasi untuk multi-role user dan admin panel (Roadmap v2.0). Termasuk color picker untuk mengubah tema warna aplikasi secara dinamis (memanfaatkan CSS variables dari Fase 17).
 
 - [ ] `src/types/user.ts` — tambah field `role: "user" | "admin"`
 - [ ] `src/services/adminService.ts` — service untuk operasi admin (getAll users, dll)
 - [ ] `src/app/(admin)/` — route group terpisah untuk admin panel
 - [ ] `src/app/(admin)/layout.tsx` — AdminGuard: hanya role admin yang bisa akses
 - [ ] `src/app/(admin)/users/page.tsx` — halaman manajemen user
+- [ ] `src/app/(admin)/theme/page.tsx` — color picker untuk ubah warna tema (update CSS variables)
+- [ ] `src/services/themeService.ts` — simpan dan load konfigurasi tema dari Firestore
 - [ ] `firestore.rules` — update rules untuk admin access
 - [ ] `src/middleware.ts` — tambah proteksi route admin
 
@@ -225,6 +239,7 @@ Fondasi untuk multi-role user dan admin panel (Roadmap v2.0).
 | Fase 14 — Dark Mode UI Consistency | ✅ Selesai | dark: variant di semua halaman & komponen, panduan di aturan.md |
 | Fase 15 — Internasionalisasi (i18n) | ✅ Selesai | i18n.ts, useTranslation, semua halaman & komponen, aturan di aturan.md |
 | Fase 16 — PWA Support | 🔲 Belum | manifest, service worker, offline cache |
-| Fase 17 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel |
+| Fase 17 — Theme Color Foundation | 🔲 Belum | CSS variables untuk warna primary, persiapan sebelum admin panel |
+| Fase 18 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel, color picker tema |
 
-**Progress: 15 / 17 Fase selesai**
+**Progress: 15 / 18 Fase selesai**
