@@ -85,7 +85,16 @@ export default function LoginPage() {
         {googleLoading ? "Memuat..." : "Masuk dengan Google"}
       </button>
 
-      <p className="mt-6 text-center text-sm text-gray-500">
+      <p className="mt-4 text-center text-sm text-gray-500">
+        <Link
+          href={ROUTES.FORGOT_PASSWORD}
+          className="font-medium text-primary-600 hover:underline"
+        >
+          Lupa password?
+        </Link>
+      </p>
+
+      <p className="mt-4 text-center text-sm text-gray-500">
         Belum punya akun?{" "}
         <Link href={ROUTES.REGISTER} className="font-medium text-primary-600 hover:underline">
           Daftar

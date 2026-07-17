@@ -115,32 +115,23 @@
 
 ---
 
-## 🔲 Fase 12 — UX Polish
+## ✅ Fase 12 — UX Polish
 
 Menyempurnakan pengalaman pengguna dengan komponen dan halaman pendukung yang belum ada.
 
-- [ ] `src/components/ui/Toast.tsx` — komponen toast/snackbar untuk feedback aksi (sukses, error, info)
-- [ ] `src/store/uiStore.ts` — tambah state untuk toast (message, type, visible)
-- [ ] `src/hooks/useToast.ts` — hook untuk memunculkan toast
-- [ ] `src/components/ui/Skeleton.tsx` — loading skeleton untuk list dan card
-- [ ] `src/app/(auth)/forgot-password/page.tsx` — halaman lupa password
-- [ ] `src/app/not-found.tsx` — halaman 404 custom
-- [ ] `src/app/error.tsx` — halaman error global
+- [x] `src/components/ui/Toast.tsx` — komponen toast/snackbar untuk feedback aksi (sukses, error, info)
+- [x] `src/store/uiStore.ts` — state toast sudah ada sejak Fase 4, digunakan langsung
+- [x] `src/hooks/useToast.ts` — hook untuk memunculkan toast
+- [x] `src/components/ui/Skeleton.tsx` — loading skeleton untuk list dan card
+- [x] `src/app/(auth)/forgot-password/page.tsx` — halaman lupa password
+- [x] `src/app/not-found.tsx` — halaman 404 custom
+- [x] `src/app/error.tsx` — halaman error global
+- [x] `src/app/layout.tsx` — tambah ToastContainer di root
+- [x] `src/constants/routes.ts` — tambah FORGOT_PASSWORD route
 
 ---
 
-## 🔲 Fase 13 — Upload Avatar
-
-Mengintegrasikan Firebase Storage dengan halaman Profile untuk upload foto profil.
-
-- [ ] `src/components/ui/ImageUpload.tsx` — komponen input upload gambar dengan preview
-- [ ] `src/hooks/useProfile.ts` — update hook untuk mendukung upload avatar via Storage
-- [ ] `src/app/(dashboard)/profile/page.tsx` — tambah UI upload avatar
-- [ ] `firestore.rules` — update rules untuk storage jika diperlukan
-
----
-
-## 🔲 Fase 14 — Settings Lanjutan
+## 🔲 Fase 13 — Settings Lanjutan
 
 Menyelesaikan fitur Settings yang disebutkan di PRD namun belum diimplementasi.
 
@@ -151,7 +142,7 @@ Menyelesaikan fitur Settings yang disebutkan di PRD namun belum diimplementasi.
 
 ---
 
-## 🔲 Fase 15 — PWA Support
+## 🔲 Fase 14 — PWA Support
 
 Menjadikan aplikasi installable dan bisa digunakan secara offline (Roadmap v1.1).
 
@@ -163,7 +154,7 @@ Menjadikan aplikasi installable dan bisa digunakan secara offline (Roadmap v1.1)
 
 ---
 
-## 🔲 Fase 16 — Admin Panel & Role Management (Opsional — v2.0)
+## 🔲 Fase 15 — Admin Panel & Role Management (Opsional — v2.0)
 
 Fondasi untuk multi-role user dan admin panel (Roadmap v2.0).
 
@@ -192,10 +183,9 @@ Fondasi untuk multi-role user dan admin panel (Roadmap v2.0).
 | Fase 9 — Route Protection | ✅ Selesai | middleware.ts |
 | Fase 10 — Polish & Verifikasi | ✅ Selesai | Build OK, 0 TS errors, 0 ESLint errors |
 | Fase 11 — User & Auth Hardening | ✅ Selesai | AuthProvider, isReady, fix register, fix logout |
-| Fase 12 — UX Polish | 🔲 Belum | Toast, Skeleton, Forgot Password, Error pages |
-| Fase 13 — Upload Avatar | 🔲 Belum | Firebase Storage integration di UI |
-| Fase 14 — Settings Lanjutan | 🔲 Belum | Dark Mode, Language preference |
-| Fase 15 — PWA Support | 🔲 Belum | manifest, service worker, offline cache |
-| Fase 16 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel |
+| Fase 12 — UX Polish | ✅ Selesai | Toast, Skeleton, Forgot Password, 404, Error pages |
+| Fase 13 — Settings Lanjutan | 🔲 Belum | Dark Mode, Language preference |
+| Fase 14 — PWA Support | 🔲 Belum | manifest, service worker, offline cache |
+| Fase 15 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel |
 
-**Progress: 11 / 16 Fase selesai**
+**Progress: 12 / 15 Fase selesai**
