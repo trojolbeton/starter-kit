@@ -1,4 +1,4 @@
-import { getCollection, updateDocument, orderBy } from "@/firebase/firestore";
+import { getCollection, updateDocument, deleteDocument, orderBy } from "@/firebase/firestore";
 import { User, UserRole } from "@/types/user";
 import { handleError } from "@/utils/handleError";
 
@@ -24,6 +24,18 @@ class AdminService {
   async updateUserRole(userId: string, role: UserRole): Promise<void> {
     try {
       await updateDocument<User>(this.collection, userId, { role });
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+
+  /**
+   * Hapus user dari Firestore.
+   * Catatan: ini hanya menghapus dokumen Firestore, bukan akun Firebase Auth.
+   */
+  async deleteUser(userId: string): Promise<void> {
+    try {
+      await deleteDocument(this.collection, userId);
     } catch (error) {
       throw handleError(error);
     }

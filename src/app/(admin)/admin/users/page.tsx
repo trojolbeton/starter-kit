@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Spinner } from "@/components/ui/Spinner";
 import { Avatar } from "@/components/ui/Avatar";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
 
 export default function AdminUsersPage() {
   const { user: currentUser } = useAuthStore();
@@ -19,6 +20,9 @@ export default function AdminUsersPage() {
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  /** User yang sedang menunggu konfirmasi hapus. */
+  const [deleteTarget, setDeleteTarget] = useState<User | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -67,6 +71,45 @@ export default function AdminUsersPage() {
       setUpdatingId(null);
     }
   };
+
+  /** Klik "Hapus" → validasi guard, lalu tampilkan modal konfirmasi. */
+  const handleDeleteRequest = (targetUser: User) => {
+    if (targetUser.id === currentUser?.id) {
+      error(t("admin.users.deleteSelf"));
+      return;
+    }
+
+    if (targetUser.role === "admin") {
+      const count = users.filter((u) => u.role === "admin").length;
+      if (count <= 1) {
+        error(t("admin.users.deleteLastAdmin"));
+        return;
+      }
+    }
+
+    setDeleteTarget(targetUser);
+  };
+
+  /** Konfirmasi modal → eksekusi hapus. */
+  const handleDeleteConfirm = async () => {
+    if (!deleteTarget) return;
+
+    const target = deleteTarget;
+    setDeleteTarget(null);
+
+    try {
+      setDeletingId(target.id);
+      await adminService.deleteUser(target.id);
+      setUsers((prev) => prev.filter((u) => u.id !== target.id));
+      success(t("admin.users.deleteSuccess"));
+    } catch {
+      error(t("admin.users.deleteFail"));
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
+  const adminCount = users.filter((u) => u.role === "admin").length;
 
   return (
     <div>
@@ -124,63 +167,80 @@ export default function AdminUsersPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
-                {users.map((u) => (
-                  <tr
-                    key={u.id}
-                    className="transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/30"
-                  >
-                    {/* User */}
-                    <td className="whitespace-nowrap px-6 py-4">
-                      <div className="flex items-center gap-3">
-                        <Avatar
-                          src={u.photoURL ?? undefined}
-                          name={u.displayName}
-                          size="sm"
-                        />
-                        <div>
+                {users.map((u) => {
+                  const isSelf = u.id === currentUser?.id;
+                  const isLastAdmin = u.role === "admin" && adminCount <= 1;
+                  const isBusy = updatingId !== null || deletingId !== null;
+
+                  return (
+                    <tr
+                      key={u.id}
+                      className="transition-colors hover:bg-gray-50 dark:hover:bg-gray-800/30"
+                    >
+                      {/* User */}
+                      <td className="whitespace-nowrap px-6 py-4">
+                        <div className="flex items-center gap-3">
+                          <Avatar
+                            src={u.photoURL ?? undefined}
+                            name={u.displayName}
+                            size="sm"
+                          />
                           <div className="flex items-center gap-2">
                             <span className="text-sm font-medium text-gray-900 dark:text-white">
                               {u.displayName}
                             </span>
-                            {u.id === currentUser?.id && (
+                            {isSelf && (
                               <Badge variant="info">{t("admin.users.you")}</Badge>
                             )}
                           </div>
                         </div>
-                      </div>
-                    </td>
+                      </td>
 
-                    {/* Email */}
-                    <td className="whitespace-nowrap px-6 py-4">
-                      <span className="text-sm text-gray-500 dark:text-gray-400">
-                        {u.email}
-                      </span>
-                    </td>
+                      {/* Email */}
+                      <td className="whitespace-nowrap px-6 py-4">
+                        <span className="text-sm text-gray-500 dark:text-gray-400">
+                          {u.email}
+                        </span>
+                      </td>
 
-                    {/* Role */}
-                    <td className="whitespace-nowrap px-6 py-4">
-                      <Badge variant={u.role === "admin" ? "warning" : "default"}>
-                        {u.role}
-                      </Badge>
-                    </td>
+                      {/* Role */}
+                      <td className="whitespace-nowrap px-6 py-4">
+                        <Badge variant={u.role === "admin" ? "warning" : "default"}>
+                          {u.role}
+                        </Badge>
+                      </td>
 
-                    {/* Action */}
-                    <td className="whitespace-nowrap px-6 py-4 text-right">
-                      <Button
-                        variant={u.role === "admin" ? "danger" : "outline"}
-                        size="sm"
-                        loading={updatingId === u.id}
-                        disabled={updatingId !== null || u.id === currentUser?.id}
-                        onClick={() => handleToggleRole(u)}
-                        aria-label={`Ubah role ${u.displayName}`}
-                      >
-                        {u.role === "admin"
-                          ? t("admin.users.revokeAdmin")
-                          : t("admin.users.makeAdmin")}
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
+                      {/* Actions */}
+                      <td className="whitespace-nowrap px-6 py-4">
+                        <div className="flex items-center justify-end gap-2">
+                          <Button
+                            variant={u.role === "admin" ? "danger" : "outline"}
+                            size="sm"
+                            loading={updatingId === u.id}
+                            disabled={isBusy || isSelf}
+                            onClick={() => handleToggleRole(u)}
+                            aria-label={`Ubah role ${u.displayName}`}
+                          >
+                            {u.role === "admin"
+                              ? t("admin.users.revokeAdmin")
+                              : t("admin.users.makeAdmin")}
+                          </Button>
+
+                          <Button
+                            variant="danger"
+                            size="sm"
+                            loading={deletingId === u.id}
+                            disabled={isBusy || isSelf || isLastAdmin}
+                            onClick={() => handleDeleteRequest(u)}
+                            aria-label={`Hapus ${u.displayName}`}
+                          >
+                            {t("admin.users.delete")}
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -190,10 +250,25 @@ export default function AdminUsersPage() {
       {/* Stats footer */}
       {!loading && users.length > 0 && (
         <p className="mt-4 text-sm text-gray-500 dark:text-gray-400">
-          Total {users.length} pengguna &middot;{" "}
-          {users.filter((u) => u.role === "admin").length} admin
+          Total {users.length} pengguna &middot; {adminCount} admin
         </p>
       )}
+
+      {/* Confirm delete modal */}
+      <ConfirmModal
+        open={deleteTarget !== null}
+        title={t("admin.users.deleteConfirm")}
+        description={
+          deleteTarget
+            ? `${deleteTarget.displayName} (${deleteTarget.email})`
+            : undefined
+        }
+        confirmLabel={t("admin.users.deleteYes")}
+        cancelLabel={t("admin.users.deleteNo")}
+        loading={deletingId !== null}
+        onConfirm={handleDeleteConfirm}
+        onCancel={() => setDeleteTarget(null)}
+      />
     </div>
   );
 }
