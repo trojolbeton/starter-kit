@@ -37,9 +37,9 @@ export default function DashboardPage() {
               type="button"
               aria-label={`Notifikasi${unreadCount > 0 ? `, ${unreadCount} belum dibaca` : ""}`}
               onClick={() => router.push(ROUTES.NOTIFICATION)}
-              className="relative p-1"
+              className="relative p-1 dark:text-gray-300"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
               </svg>
               {unreadCount > 0 && (
@@ -57,7 +57,7 @@ export default function DashboardPage() {
               disabled={loggingOut}
               className="p-1 disabled:opacity-50"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-600 dark:text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5} aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
               </svg>
             </button>
@@ -74,16 +74,16 @@ export default function DashboardPage() {
             size="lg"
           />
           <div>
-            <p className="text-xs text-gray-500">Selamat datang,</p>
-            <p className="text-base font-semibold text-gray-900">
+            <p className="text-xs text-gray-500 dark:text-gray-400">Selamat datang,</p>
+            <p className="text-base font-semibold text-gray-900 dark:text-gray-100">
               {user?.displayName || "Pengguna"}
             </p>
-            <p className="text-xs text-gray-400">{user?.email}</p>
+            <p className="text-xs text-gray-400 dark:text-gray-500">{user?.email}</p>
           </div>
         </Card>
 
         {/* Shortcut menu */}
-        <h2 className="text-sm font-semibold text-gray-600 mt-2">Menu Cepat</h2>
+        <h2 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mt-2">Menu Cepat</h2>
         <div className="grid grid-cols-2 gap-3">
           <Button
             variant="secondary"

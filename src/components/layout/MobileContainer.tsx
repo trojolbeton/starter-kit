@@ -17,7 +17,7 @@ export const MobileContainer = ({
   return (
     <div
       className={cn(
-        "mx-auto max-w-[430px] min-h-screen bg-white",
+        "mx-auto max-w-[430px] min-h-screen bg-white dark:bg-gray-900",
         className
       )}
       {...props}

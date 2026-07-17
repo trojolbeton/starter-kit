@@ -61,7 +61,7 @@ export default function NotificationPage() {
       {!loading && !error && notifications.length > 0 && (
         <ul>
           {notifications.map((notification) => (
-            <li key={notification.id} className="border-b border-gray-100 last:border-0">
+            <li key={notification.id} className="border-b border-gray-100 dark:border-gray-700 last:border-0">
               <NotificationItem notification={notification} onPress={handlePress} />
             </li>
           ))}

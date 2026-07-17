@@ -36,7 +36,7 @@ export const NotificationItem = ({
       onClick={() => onPress?.(notification)}
       className={cn(
         "w-full text-left px-4 py-3 flex items-start gap-3 transition-colors",
-        isUnread ? "bg-primary-50 hover:bg-primary-100" : "hover:bg-gray-50"
+        isUnread ? "bg-primary-50 hover:bg-primary-100 dark:bg-primary-900/20 dark:hover:bg-primary-900/30" : "hover:bg-gray-50 dark:hover:bg-gray-800/50"
       )}
     >
       {isUnread && (
@@ -52,7 +52,7 @@ export const NotificationItem = ({
           <p
             className={cn(
               "text-sm truncate",
-              isUnread ? "font-semibold text-gray-900" : "font-medium text-gray-700"
+              isUnread ? "font-semibold text-gray-900 dark:text-gray-100" : "font-medium text-gray-700 dark:text-gray-300"
             )}
           >
             {notification.title}
@@ -61,8 +61,8 @@ export const NotificationItem = ({
             {typeLabel[notification.type]}
           </Badge>
         </div>
-        <p className="text-sm text-gray-500 line-clamp-2">{notification.message}</p>
-        <p className="text-xs text-gray-400 mt-1">
+        <p className="text-sm text-gray-500 dark:text-gray-400 line-clamp-2">{notification.message}</p>
+        <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">
           {formatRelativeTime(notification.createdAt)}
         </p>
       </div>

@@ -68,8 +68,8 @@ export default function ProfilePage() {
             onChange={handleAvatarChange}
           />
           <div className="text-center">
-            <p className="font-semibold text-gray-900">{user?.displayName || "—"}</p>
-            <p className="text-sm text-gray-500">{user?.email}</p>
+            <p className="font-semibold text-gray-900 dark:text-gray-100">{user?.displayName || "—"}</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400">{user?.email}</p>
           </div>
           <Badge variant={user?.role === "admin" ? "info" : "default"}>
             {user?.role === "admin" ? "Admin" : "User"}
@@ -78,10 +78,10 @@ export default function ProfilePage() {
 
         {/* Edit form */}
         <Card>
-          <h2 className="text-sm font-semibold text-gray-700 mb-4">Edit Profil</h2>
+          <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">Edit Profil</h2>
 
           {successMsg && (
-            <div role="status" className="mb-4 rounded-xl bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-700">
+            <div role="status" className="mb-4 rounded-xl bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-700 dark:bg-green-900/20 dark:border-green-800 dark:text-green-400">
               {successMsg}
             </div>
           )}

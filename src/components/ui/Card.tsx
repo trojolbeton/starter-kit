@@ -21,7 +21,7 @@ export const Card = ({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-gray-100 bg-white shadow-sm",
+        "rounded-2xl border border-gray-100 bg-white shadow-sm dark:border-gray-700 dark:bg-gray-800",
         paddingStyles[padding],
         className
       )}

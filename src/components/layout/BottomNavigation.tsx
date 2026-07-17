@@ -62,7 +62,7 @@ export const BottomNavigation = ({ items = defaultItems }: BottomNavigationProps
   return (
     <nav
       aria-label="Navigasi utama"
-      className="fixed bottom-0 left-1/2 z-20 w-full max-w-[430px] -translate-x-1/2 border-t border-gray-100 bg-white"
+      className="fixed bottom-0 left-1/2 z-20 w-full max-w-[430px] -translate-x-1/2 border-t border-gray-100 bg-white dark:border-gray-700 dark:bg-gray-900"
     >
       <ul className="flex">
         {items.map((item) => {
@@ -76,7 +76,7 @@ export const BottomNavigation = ({ items = defaultItems }: BottomNavigationProps
                   "flex flex-col items-center gap-1 py-2.5 text-xs transition-colors",
                   isActive
                     ? "text-primary-600"
-                    : "text-gray-400 hover:text-gray-600"
+                    : "text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                 )}
               >
                 {item.icon}
