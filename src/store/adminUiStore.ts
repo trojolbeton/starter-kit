@@ -7,8 +7,10 @@ type Theme = "light" | "dark";
 interface AdminUiState {
   language: Language;
   theme: Theme;
+  sidebarCollapsed: boolean;
   setLanguage: (language: Language) => void;
   setTheme: (theme: Theme) => void;
+  setSidebarCollapsed: (collapsed: boolean) => void;
 }
 
 /**
@@ -22,14 +24,17 @@ export const useAdminUiStore = create<AdminUiState>()(
     (set) => ({
       language: "id",
       theme: "light",
+      sidebarCollapsed: false,
       setLanguage: (language: Language) => set({ language }),
       setTheme: (theme: Theme) => set({ theme }),
+      setSidebarCollapsed: (collapsed: boolean) => set({ sidebarCollapsed: collapsed }),
     }),
     {
       name: "admin-preferences",
       partialize: (state) => ({
         language: state.language,
         theme: state.theme,
+        sidebarCollapsed: state.sidebarCollapsed,
       }),
     }
   )
