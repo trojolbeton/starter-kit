@@ -11,7 +11,7 @@ export const Skeleton = ({ className }: SkeletonProps) => {
   return (
     <div
       aria-hidden="true"
-      className={cn("animate-pulse rounded-lg bg-gray-200", className)}
+      className={cn("animate-pulse rounded-lg bg-gray-200 dark:bg-gray-700", className)}
     />
   );
 };

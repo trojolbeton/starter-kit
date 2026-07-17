@@ -144,7 +144,42 @@ Menyelesaikan fitur Settings yang disebutkan di PRD namun belum diimplementasi.
 
 ---
 
-## 🔲 Fase 14 — PWA Support
+## ✅ Fase 14 — Dark Mode UI Consistency
+
+Menerapkan dark mode secara konsisten di seluruh halaman dan komponen, serta mendokumentasikan panduan penggunaannya.
+
+- [x] `src/app/(auth)/login/page.tsx` — dark mode pada semua elemen
+- [x] `src/app/(auth)/register/page.tsx` — dark mode pada semua elemen
+- [x] `src/app/(auth)/forgot-password/page.tsx` — dark mode pada semua elemen
+- [x] `src/app/(dashboard)/dashboard/page.tsx` — dark mode pada semua elemen
+- [x] `src/app/(dashboard)/profile/page.tsx` — dark mode pada semua elemen
+- [x] `src/app/(dashboard)/notification/page.tsx` — dark mode pada semua elemen
+- [x] `src/app/(dashboard)/settings/page.tsx` — dark mode pada semua elemen
+- [x] `src/components/shared/NotificationItem.tsx` — dark mode pada semua elemen
+- [x] `.ai/aturan.md` — tambah section Dark Mode dengan panduan warna dan checklist
+
+---
+
+## ✅ Fase 15 — Internasionalisasi (i18n)
+
+Menambahkan dukungan multi-bahasa (Indonesia dan Inggris) yang dapat diubah dari halaman Settings.
+
+- [x] `src/constants/i18n.ts` — objek terjemahan `id` dan `en` dengan 50+ key
+- [x] `src/hooks/useTranslation.ts` — hook `useTranslation()` yang return fungsi `t(key)`
+- [x] `src/app/(auth)/login/page.tsx` — semua teks UI pakai `t()`
+- [x] `src/app/(auth)/register/page.tsx` — semua teks UI pakai `t()`
+- [x] `src/app/(auth)/forgot-password/page.tsx` — semua teks UI pakai `t()`
+- [x] `src/app/(dashboard)/dashboard/page.tsx` — semua teks UI pakai `t()`
+- [x] `src/app/(dashboard)/profile/page.tsx` — semua teks UI pakai `t()`
+- [x] `src/app/(dashboard)/notification/page.tsx` — semua teks UI pakai `t()`
+- [x] `src/app/(dashboard)/settings/page.tsx` — semua teks UI pakai `t()`
+- [x] `src/components/shared/NotificationItem.tsx` — badge dan aria-label pakai `t()`
+- [x] `src/components/forms/EditProfileForm.tsx` — label dan button pakai `t()`
+- [x] `.ai/aturan.md` — tambah section i18n dengan aturan, panduan key, dan checklist
+
+---
+
+## 🔲 Fase 16 — PWA Support
 
 Menjadikan aplikasi installable dan bisa digunakan secara offline (Roadmap v1.1).
 
@@ -156,7 +191,7 @@ Menjadikan aplikasi installable dan bisa digunakan secara offline (Roadmap v1.1)
 
 ---
 
-## 🔲 Fase 15 — Admin Panel & Role Management (Opsional — v2.0)
+## 🔲 Fase 17 — Admin Panel & Role Management (Opsional — v2.0)
 
 Fondasi untuk multi-role user dan admin panel (Roadmap v2.0).
 
@@ -186,8 +221,10 @@ Fondasi untuk multi-role user dan admin panel (Roadmap v2.0).
 | Fase 10 — Polish & Verifikasi | ✅ Selesai | Build OK, 0 TS errors, 0 ESLint errors |
 | Fase 11 — User & Auth Hardening | ✅ Selesai | AuthProvider, isReady, fix register, fix logout |
 | Fase 12 — UX Polish | ✅ Selesai | Toast, Skeleton, Forgot Password, 404, Error pages |
-| Fase 13 — Settings Lanjutan | ✅ Selesai | Dark Mode, Language preference, persist localStorage |
-| Fase 14 — PWA Support | 🔲 Belum | manifest, service worker, offline cache |
-| Fase 15 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel |
+| Fase 13 — Settings Lanjutan | ✅ Selesai | Dark Mode toggle, Language preference, persist localStorage |
+| Fase 14 — Dark Mode UI Consistency | ✅ Selesai | dark: variant di semua halaman & komponen, panduan di aturan.md |
+| Fase 15 — Internasionalisasi (i18n) | ✅ Selesai | i18n.ts, useTranslation, semua halaman & komponen, aturan di aturan.md |
+| Fase 16 — PWA Support | 🔲 Belum | manifest, service worker, offline cache |
+| Fase 17 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel |
 
-**Progress: 13 / 15 Fase selesai**
+**Progress: 15 / 17 Fase selesai**

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { useAuth } from "@/hooks/useAuth";
 import { useSettings } from "@/hooks/useSettings";
+import { useTranslation } from "@/hooks/useTranslation";
 import { useState } from "react";
 import { ROUTES } from "@/constants/routes";
 import type { Language } from "@/hooks/useSettings";
@@ -51,11 +52,10 @@ const SettingsRow = ({ label, description, action, onClick }: SettingsRowProps) 
 
 interface ToggleSwitchProps {
   enabled: boolean;
-  onToggle: () => void;
   label: string;
 }
 
-const ToggleSwitch = ({ enabled, label }: Omit<ToggleSwitchProps, "onToggle">) => (
+const ToggleSwitch = ({ enabled, label }: ToggleSwitchProps) => (
   <div
     role="presentation"
     aria-label={label}
@@ -81,6 +81,7 @@ export default function SettingsPage() {
   const router = useRouter();
   const { user, signOut } = useAuth();
   const { isDark, toggleTheme, language, setLanguage } = useSettings();
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
 
   const handleLogout = async () => {
@@ -95,7 +96,7 @@ export default function SettingsPage() {
 
   return (
     <>
-      <Header title="Pengaturan" />
+      <Header title={t("settings.title")} />
 
       <div className="px-4 py-4 flex flex-col gap-4">
         {/* Akun */}
@@ -111,8 +112,8 @@ export default function SettingsPage() {
           </div>
           <div className="px-4 divide-y divide-gray-100 dark:divide-gray-700">
             <SettingsRow
-              label="Edit Profil"
-              description="Ubah nama dan foto profil"
+              label={t("settings.editProfile.label")}
+              description={t("settings.editProfile.description")}
               onClick={() => router.push(ROUTES.PROFILE)}
             />
           </div>
@@ -121,17 +122,17 @@ export default function SettingsPage() {
         {/* Tampilan */}
         <Card padding="none" className="overflow-hidden">
           <p className="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400">
-            Tampilan
+            {t("settings.section.display")}
           </p>
           <div className="px-4 pb-2 divide-y divide-gray-100 dark:divide-gray-700">
             <SettingsRow
-              label="Mode Gelap"
-              description={isDark ? "Aktif" : "Nonaktif"}
+              label={t("settings.darkMode.label")}
+              description={isDark ? t("settings.darkMode.on") : t("settings.darkMode.off")}
               onClick={toggleTheme}
               action={
                 <ToggleSwitch
                   enabled={isDark}
-                  label="Toggle mode gelap"
+                  label={t("settings.darkMode.toggle")}
                 />
               }
             />
@@ -141,7 +142,7 @@ export default function SettingsPage() {
         {/* Bahasa */}
         <Card padding="none" className="overflow-hidden">
           <p className="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400">
-            Bahasa
+            {t("settings.section.language")}
           </p>
           <div className="px-4 pb-2 divide-y divide-gray-100 dark:divide-gray-700">
             {LANGUAGE_OPTIONS.map((opt) => (
@@ -174,10 +175,10 @@ export default function SettingsPage() {
         {/* Lainnya */}
         <Card padding="none" className="overflow-hidden">
           <p className="px-4 pt-3 pb-1 text-xs font-semibold uppercase tracking-wider text-gray-400">
-            Lainnya
+            {t("settings.section.other")}
           </p>
           <div className="px-4 pb-2 divide-y divide-gray-100 dark:divide-gray-700">
-            <SettingsRow label="Versi Aplikasi" description="1.0.0" />
+            <SettingsRow label={t("settings.appVersion.label")} description="1.0.0" />
           </div>
         </Card>
 
@@ -189,7 +190,7 @@ export default function SettingsPage() {
           loading={loading}
           className="mt-2"
         >
-          Keluar
+          {t("settings.logout")}
         </Button>
       </div>
     </>

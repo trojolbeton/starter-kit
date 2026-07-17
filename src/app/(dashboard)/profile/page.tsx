@@ -8,11 +8,13 @@ import { Badge } from "@/components/ui/Badge";
 import { EditProfileForm } from "@/components/forms/EditProfileForm";
 import { useAuth } from "@/hooks/useAuth";
 import { useProfile } from "@/hooks/useProfile";
+import { useTranslation } from "@/hooks/useTranslation";
 import { EditProfileFormData } from "@/lib/validations";
 
 export default function ProfilePage() {
   const { user } = useAuth();
   const { updateDisplayName, updateAvatar, loading, error } = useProfile();
+  const { t } = useTranslation();
   const [avatarLoading, setAvatarLoading] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -20,7 +22,7 @@ export default function ProfilePage() {
   const handleUpdate = async (data: EditProfileFormData) => {
     setSuccessMsg(null);
     await updateDisplayName(data);
-    setSuccessMsg("Profil berhasil diperbarui.");
+    setSuccessMsg(t("profile.updateSuccess"));
   };
 
   const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -30,7 +32,7 @@ export default function ProfilePage() {
     setSuccessMsg(null);
     try {
       await updateAvatar(file);
-      setSuccessMsg("Foto profil berhasil diperbarui.");
+      setSuccessMsg(t("profile.photoSuccess"));
     } finally {
       setAvatarLoading(false);
       // Reset input agar file yang sama bisa dipilih lagi
@@ -40,7 +42,7 @@ export default function ProfilePage() {
 
   return (
     <>
-      <Header title="Profil Saya" />
+      <Header title={t("profile.title")} />
 
       <div className="px-4 py-4 flex flex-col gap-4">
         {/* Avatar card */}
@@ -51,7 +53,7 @@ export default function ProfilePage() {
               type="button"
               onClick={() => fileInputRef.current?.click()}
               disabled={avatarLoading}
-              aria-label="Ganti foto profil"
+              aria-label={t("profile.changePhoto")}
               className="absolute bottom-0 right-0 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-primary-600 text-white shadow transition-colors hover:bg-primary-700 disabled:opacity-50"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -78,7 +80,7 @@ export default function ProfilePage() {
 
         {/* Edit form */}
         <Card>
-          <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">Edit Profil</h2>
+          <h2 className="text-sm font-semibold text-gray-700 dark:text-gray-300 mb-4">{t("profile.editSection")}</h2>
 
           {successMsg && (
             <div role="status" className="mb-4 rounded-xl bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-700 dark:bg-green-900/20 dark:border-green-800 dark:text-green-400">

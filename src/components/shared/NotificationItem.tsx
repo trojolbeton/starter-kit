@@ -4,6 +4,7 @@ import { Notification } from "@/types/notification";
 import { formatRelativeTime } from "@/utils/formatDate";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/utils/cn";
+import { useTranslation } from "@/hooks/useTranslation";
 
 interface NotificationItemProps {
   notification: Notification;
@@ -17,18 +18,19 @@ const typeBadgeVariant = {
   error: "danger",
 } as const;
 
-const typeLabel = {
-  info: "Info",
-  success: "Sukses",
-  warning: "Peringatan",
-  error: "Error",
-} as const;
-
 export const NotificationItem = ({
   notification,
   onPress,
 }: NotificationItemProps) => {
+  const { t } = useTranslation();
   const isUnread = notification.status === "unread";
+
+  const typeLabel = {
+    info: t("notification.badge.info"),
+    success: t("notification.badge.success"),
+    warning: t("notification.badge.warning"),
+    error: t("notification.badge.error"),
+  } as const;
 
   return (
     <button
@@ -41,7 +43,7 @@ export const NotificationItem = ({
     >
       {isUnread && (
         <span
-          aria-label="Belum dibaca"
+        aria-label={t("notification.unread")}
           className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-primary-500"
         />
       )}

@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { Input } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
 import { editProfileSchema, EditProfileFormData } from "@/lib/validations";
+import { useTranslation } from "@/hooks/useTranslation";
 
 interface EditProfileFormProps {
   defaultValues?: Partial<EditProfileFormData>;
@@ -20,6 +21,7 @@ export const EditProfileForm = ({
   loading = false,
   error,
 }: EditProfileFormProps) => {
+  const { t } = useTranslation();
   const {
     register,
     handleSubmit,
@@ -46,16 +48,16 @@ export const EditProfileForm = ({
       )}
 
       <Input
-        label="Nama Lengkap"
+        label={t("profile.form.displayName")}
         type="text"
-        placeholder="Nama kamu"
+        placeholder={t("profile.form.displayNamePlaceholder")}
         autoComplete="name"
         error={errors.displayName?.message}
         {...register("displayName")}
       />
 
       <Button type="submit" fullWidth loading={loading} className="mt-2">
-        Simpan Perubahan
+        {t("profile.form.save")}
       </Button>
     </form>
   );

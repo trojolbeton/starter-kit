@@ -6,6 +6,7 @@ import Link from "next/link";
 import { LoginForm } from "@/components/forms/LoginForm";
 import { MobileContainer } from "@/components/layout/MobileContainer";
 import { useAuth } from "@/hooks/useAuth";
+import { useTranslation } from "@/hooks/useTranslation";
 import { ROUTES } from "@/constants/routes";
 import { getErrorMessage } from "@/utils/handleError";
 import { LoginFormData } from "@/lib/validations";
@@ -13,6 +14,7 @@ import { LoginFormData } from "@/lib/validations";
 export default function LoginPage() {
   const router = useRouter();
   const { login, loginGoogle } = useAuth();
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -46,23 +48,23 @@ export default function LoginPage() {
   return (
     <MobileContainer className="flex flex-col justify-center px-6 py-12">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900">Masuk</h1>
-        <p className="mt-1 text-sm text-gray-500">Selamat datang kembali</p>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">{t("auth.login.title")}</h1>
+        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">{t("auth.login.subtitle")}</p>
       </div>
 
       <LoginForm onSubmit={handleLogin} loading={loading} error={error} />
 
       <div className="my-6 flex items-center gap-3">
-        <span className="flex-1 border-t border-gray-200" />
-        <span className="text-xs text-gray-400">atau</span>
-        <span className="flex-1 border-t border-gray-200" />
+        <span className="flex-1 border-t border-gray-200 dark:border-gray-700" />
+        <span className="text-xs text-gray-400 dark:text-gray-500">{t("auth.login.orDivider")}</span>
+        <span className="flex-1 border-t border-gray-200 dark:border-gray-700" />
       </div>
 
       <button
         type="button"
         onClick={handleGoogleLogin}
         disabled={googleLoading}
-        className="flex w-full items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+        className="flex w-full items-center justify-center gap-3 rounded-xl border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
       >
         <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
           <path
@@ -82,22 +84,22 @@ export default function LoginPage() {
             fill="#EA4335"
           />
         </svg>
-        {googleLoading ? "Memuat..." : "Masuk dengan Google"}
+        {googleLoading ? t("auth.login.googleLoading") : t("auth.login.googleButton")}
       </button>
 
-      <p className="mt-4 text-center text-sm text-gray-500">
+      <p className="mt-4 text-center text-sm text-gray-500 dark:text-gray-400">
         <Link
           href={ROUTES.FORGOT_PASSWORD}
           className="font-medium text-primary-600 hover:underline"
         >
-          Lupa password?
+          {t("auth.login.forgotPassword")}
         </Link>
       </p>
 
-      <p className="mt-4 text-center text-sm text-gray-500">
-        Belum punya akun?{" "}
+      <p className="mt-4 text-center text-sm text-gray-500 dark:text-gray-400">
+        {t("auth.login.noAccount")}{" "}
         <Link href={ROUTES.REGISTER} className="font-medium text-primary-600 hover:underline">
-          Daftar
+          {t("auth.login.register")}
         </Link>
       </p>
     </MobileContainer>

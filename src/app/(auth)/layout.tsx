@@ -23,8 +23,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   // Tampilkan loading spinner saat sedang redirect
   if (isAuthenticated) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <Spinner size="lg" />
+      <div className="flex min-h-screen items-center justify-center bg-white dark:bg-gray-900">
+        <Spinner size="lg" className="text-gray-400 dark:text-gray-500" />
       </div>
     );
   }
