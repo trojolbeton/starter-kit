@@ -5,7 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/authStore";
 import { logout } from "@/firebase/auth";
 import { useToast } from "@/hooks/useToast";
-import { useTranslation } from "@/hooks/useTranslation";
+import { useAdminTranslation } from "@/hooks/useAdminTranslation";
+import { useAdminUiStore } from "@/store/adminUiStore";
 import { ROUTES } from "@/constants/routes";
 import { Avatar } from "@/components/ui/Avatar";
 
@@ -52,7 +53,9 @@ export function AdminSidebar() {
   const router = useRouter();
   const { user } = useAuthStore();
   const { error } = useToast();
-  const { t } = useTranslation();
+  const { t, language, setLanguage } = useAdminTranslation();
+  const theme = useAdminUiStore((state) => state.theme);
+  const setTheme = useAdminUiStore((state) => state.setTheme);
 
   const navItems: NavItem[] = [
     { href: ROUTES.ADMIN_USERS, label: t("admin.sidebar.users"), icon: <UsersIcon /> },
@@ -126,6 +129,62 @@ export function AdminSidebar() {
             </div>
           </div>
         )}
+
+        {/* Language toggle */}
+        <div className="mb-1 flex items-center gap-1 rounded-lg px-3 py-2">
+          <span className="mr-2 text-xs text-gray-500 dark:text-gray-400">
+            {t("admin.sidebar.language")}
+          </span>
+          <button
+            onClick={() => setLanguage("id")}
+            className={[
+              "rounded px-2 py-0.5 text-xs font-medium transition-colors",
+              language === "id"
+                ? "bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400"
+                : "text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200",
+            ].join(" ")}
+            aria-pressed={language === "id"}
+          >
+            ID
+          </button>
+          <span className="text-xs text-gray-300 dark:text-gray-600">|</span>
+          <button
+            onClick={() => setLanguage("en")}
+            className={[
+              "rounded px-2 py-0.5 text-xs font-medium transition-colors",
+              language === "en"
+                ? "bg-primary-100 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400"
+                : "text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200",
+            ].join(" ")}
+            aria-pressed={language === "en"}
+          >
+            EN
+          </button>
+        </div>
+
+        {/* Dark mode toggle */}
+        <div className="mb-1 flex items-center justify-between rounded-lg px-3 py-2">
+          <span className="text-xs text-gray-500 dark:text-gray-400">
+            {t("admin.sidebar.darkMode")}
+          </span>
+          <button
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            className={[
+              "relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2",
+              theme === "dark" ? "bg-primary-600" : "bg-gray-200 dark:bg-gray-700",
+            ].join(" ")}
+            role="switch"
+            aria-checked={theme === "dark"}
+            aria-label={t("admin.sidebar.darkMode")}
+          >
+            <span
+              className={[
+                "pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
+                theme === "dark" ? "translate-x-4" : "translate-x-0",
+              ].join(" ")}
+            />
+          </button>
+        </div>
 
         {/* Back to app */}
         <Link

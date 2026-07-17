@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { loginWithEmail, loginWithGoogle } from "@/firebase/auth";
 import { useAuthStore } from "@/store/authStore";
 import { useToast } from "@/hooks/useToast";
-import { useTranslation } from "@/hooks/useTranslation";
+import { useAdminTranslation } from "@/hooks/useAdminTranslation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { ROUTES } from "@/constants/routes";
@@ -14,7 +14,7 @@ export default function AdminLoginPage() {
   const router = useRouter();
   const { user, isReady, isAuthenticated } = useAuthStore();
   const { error } = useToast();
-  const { t } = useTranslation();
+  const { t } = useAdminTranslation();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");

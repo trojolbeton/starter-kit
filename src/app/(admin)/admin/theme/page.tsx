@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { themeService, DEFAULT_PRIMARY_COLOR } from "@/services/themeService";
 import { useAuthStore } from "@/store/authStore";
 import { useToast } from "@/hooks/useToast";
-import { useTranslation } from "@/hooks/useTranslation";
+import { useAdminTranslation } from "@/hooks/useAdminTranslation";
 import { generateShades, applyThemeShades } from "@/utils/colorShades";
 import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
@@ -12,7 +12,7 @@ import { Spinner } from "@/components/ui/Spinner";
 export default function AdminThemePage() {
   const { user } = useAuthStore();
   const { success, error } = useToast();
-  const { t } = useTranslation();
+  const { t } = useAdminTranslation();
 
   const [color, setColor] = useState(DEFAULT_PRIMARY_COLOR);
   const [previewColor, setPreviewColor] = useState(DEFAULT_PRIMARY_COLOR);

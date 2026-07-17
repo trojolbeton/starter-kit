@@ -242,6 +242,23 @@ Mengubah admin panel dari mobile layout menjadi tampilan web desktop-first yang 
 
 ---
 
+## ✅ Fase 20 — Admin Panel Preferensi Independen
+
+Memisahkan preferensi UI admin panel (bahasa dan dark mode) dari preferensi client app agar perubahan di salah satu tidak mempengaruhi yang lain.
+
+- [x] `src/store/adminUiStore.ts` — store baru khusus admin, persist ke localStorage key `"admin-preferences"` (terpisah dari `"ui-preferences"` milik client), menyimpan `language` dan `theme`
+- [x] `src/hooks/useAdminTranslation.ts` — hook baru yang baca `language` dari `adminUiStore`, return `t`, `language`, dan `setLanguage`
+- [x] `src/providers/AdminThemeProvider.tsx` — provider baru yang apply class `dark` ke `<html>` berdasarkan `theme` dari `adminUiStore`
+- [x] `src/app/(admin)/layout.tsx` — wrap konten dengan `AdminThemeProvider`
+- [x] `src/components/admin/AdminSidebar.tsx` — ganti ke `useAdminTranslation` + `useAdminUiStore`, tambah toggle bahasa `ID | EN` dan toggle dark mode (switch) di footer sidebar
+- [x] `src/app/(admin)/admin/login/page.tsx` — pakai `useAdminTranslation`
+- [x] `src/app/(admin)/admin/users/page.tsx` — pakai `useAdminTranslation`
+- [x] `src/app/(admin)/admin/theme/page.tsx` — pakai `useAdminTranslation`
+- [x] `src/constants/i18n.ts` — tambah key `admin.sidebar.language` dan `admin.sidebar.darkMode` (id + en)
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+---
+
 ## Progress
 
 | Fase | Status | Keterangan |
@@ -265,5 +282,6 @@ Mengubah admin panel dari mobile layout menjadi tampilan web desktop-first yang 
 | Fase 17 — Theme Color Foundation | ✅ Selesai | tailwind.config.ts + globals.css pakai CSS variables |
 | Fase 18 — Admin Panel (opsional) | ✅ Selesai | AdminGuard, Users Management, Theme Editor, ThemeProvider update |
 | Fase 19 — Admin Panel Web Terpisah | ✅ Selesai | Login khusus admin, sidebar navigasi, layout desktop, tabel users |
+| Fase 20 — Admin Panel Preferensi Independen | ✅ Selesai | adminUiStore, AdminThemeProvider, toggle bahasa & dark mode di sidebar |
 
-**Progress: 19 / 19 Fase selesai**
+**Progress: 20 / 20 Fase selesai**

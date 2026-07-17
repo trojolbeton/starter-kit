@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { adminService } from "@/services/adminService";
 import { useAuthStore } from "@/store/authStore";
 import { useToast } from "@/hooks/useToast";
-import { useTranslation } from "@/hooks/useTranslation";
+import { useAdminTranslation } from "@/hooks/useAdminTranslation";
 import { User, UserRole } from "@/types/user";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
@@ -15,7 +15,7 @@ import { ConfirmModal } from "@/components/ui/ConfirmModal";
 export default function AdminUsersPage() {
   const { user: currentUser } = useAuthStore();
   const { success, error } = useToast();
-  const { t } = useTranslation();
+  const { t } = useAdminTranslation();
 
   const [users, setUsers] = useState<User[]>([]);
   const [loading, setLoading] = useState(true);
