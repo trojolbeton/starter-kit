@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { AuthProvider } from "@/providers/AuthProvider";
+import { ThemeProvider } from "@/providers/ThemeProvider";
 import { ToastContainer } from "@/components/ui/Toast";
 
 export const metadata: Metadata = {
@@ -17,8 +18,10 @@ export default function RootLayout({
     <html lang="id">
       <body>
         <AuthProvider>
-          {children}
-          <ToastContainer />
+          <ThemeProvider>
+            {children}
+            <ToastContainer />
+          </ThemeProvider>
         </AuthProvider>
       </body>
     </html>

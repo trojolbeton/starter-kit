@@ -131,14 +131,16 @@ Menyempurnakan pengalaman pengguna dengan komponen dan halaman pendukung yang be
 
 ---
 
-## 🔲 Fase 13 — Settings Lanjutan
+## ✅ Fase 13 — Settings Lanjutan
 
 Menyelesaikan fitur Settings yang disebutkan di PRD namun belum diimplementasi.
 
-- [ ] `src/store/uiStore.ts` — tambah state `theme` (light/dark) dan `language` (id/en)
-- [ ] `src/hooks/useSettings.ts` — hook untuk baca dan ubah preferensi theme & bahasa
-- [ ] `src/app/(dashboard)/settings/page.tsx` — tambah toggle Dark Mode dan pilihan bahasa
-- [ ] `src/app/layout.tsx` — terapkan class dark mode dari store
+- [x] `src/store/uiStore.ts` — tambah state `theme` (light/dark) dan `language` (id/en) dengan persist localStorage
+- [x] `src/hooks/useSettings.ts` — hook untuk baca dan ubah preferensi theme & bahasa
+- [x] `src/app/(dashboard)/settings/page.tsx` — tambah toggle Dark Mode dan pilihan bahasa
+- [x] `src/providers/ThemeProvider.tsx` — client component untuk menerapkan class dark ke `<html>`
+- [x] `src/app/layout.tsx` — tambah ThemeProvider di root
+- [x] `tailwind.config.ts` — aktifkan darkMode: "class"
 
 ---
 
@@ -184,8 +186,8 @@ Fondasi untuk multi-role user dan admin panel (Roadmap v2.0).
 | Fase 10 — Polish & Verifikasi | ✅ Selesai | Build OK, 0 TS errors, 0 ESLint errors |
 | Fase 11 — User & Auth Hardening | ✅ Selesai | AuthProvider, isReady, fix register, fix logout |
 | Fase 12 — UX Polish | ✅ Selesai | Toast, Skeleton, Forgot Password, 404, Error pages |
-| Fase 13 — Settings Lanjutan | 🔲 Belum | Dark Mode, Language preference |
+| Fase 13 — Settings Lanjutan | ✅ Selesai | Dark Mode, Language preference, persist localStorage |
 | Fase 14 — PWA Support | 🔲 Belum | manifest, service worker, offline cache |
 | Fase 15 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel |
 
-**Progress: 12 / 15 Fase selesai**
+**Progress: 13 / 15 Fase selesai**
