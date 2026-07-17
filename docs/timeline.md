@@ -194,15 +194,15 @@ Menjadikan aplikasi installable dan bisa digunakan secara offline (Roadmap v1.1)
 
 ---
 
-## 🔲 Fase 17 — Theme Color Foundation
+## ✅ Fase 17 — Theme Color Foundation
 
 Menyiapkan fondasi agar warna tema aplikasi dapat diubah secara dinamis (runtime) tanpa rebuild, sebagai persiapan sebelum Admin Panel dibangun.
 
 Pendekatan: warna `primary` di Tailwind diarahkan ke CSS custom properties (`--color-primary-*`) sehingga nanti admin panel cukup mengubah nilai variabel tersebut di `<html>` style tanpa menyentuh komponen yang sudah ada.
 
-- [ ] `tailwind.config.ts` — ubah warna `primary` agar merujuk ke CSS variables (`var(--color-primary-*)`)
-- [ ] `src/app/globals.css` — definisikan nilai default CSS variables untuk warna primary (light + dark)
-- [ ] Verifikasi build dan tampilan tidak berubah dari sebelumnya
+- [x] `tailwind.config.ts` — warna `primary` sekarang merujuk ke `var(--color-primary-*)`, bukan hardcoded hex
+- [x] `src/app/globals.css` — definisikan nilai default CSS variables (biru primary, nilai identik dengan sebelumnya)
+- [x] Verifikasi build — berhasil, 0 errors, tampilan tidak berubah
 
 ---
 
@@ -242,7 +242,7 @@ Fondasi untuk multi-role user dan admin panel (Roadmap v2.0). Termasuk color pic
 | Fase 14 — Dark Mode UI Consistency | ✅ Selesai | dark: variant di semua halaman & komponen, panduan di aturan.md |
 | Fase 15 — Internasionalisasi (i18n) | ✅ Selesai | i18n.ts, useTranslation, semua halaman & komponen, aturan di aturan.md |
 | Fase 16 — PWA Support | ✅ Selesai | manifest.json, icons, service worker, meta tag PWA |
-| Fase 17 — Theme Color Foundation | 🔲 Belum | CSS variables untuk warna primary, persiapan sebelum admin panel |
+| Fase 17 — Theme Color Foundation | ✅ Selesai | tailwind.config.ts + globals.css pakai CSS variables |
 | Fase 18 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel, color picker tema |
 
-**Progress: 16 / 18 Fase selesai**
+**Progress: 17 / 18 Fase selesai**
