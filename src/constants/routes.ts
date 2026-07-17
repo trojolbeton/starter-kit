@@ -9,6 +9,10 @@ export const ROUTES = {
   PROFILE: "/profile",
   NOTIFICATION: "/notification",
   SETTINGS: "/settings",
+
+  // Admin — route group (admin) tidak menjadi bagian URL
+  ADMIN_USERS: "/admin/users",
+  ADMIN_THEME: "/admin/theme",
 } as const;
 
 export type AppRoute = (typeof ROUTES)[keyof typeof ROUTES];

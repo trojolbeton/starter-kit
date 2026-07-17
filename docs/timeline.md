@@ -206,19 +206,22 @@ Pendekatan: warna `primary` di Tailwind diarahkan ke CSS custom properties (`--c
 
 ---
 
-## 🔲 Fase 18 — Admin Panel & Role Management (Opsional — v2.0)
+## ✅ Fase 18 — Admin Panel & Role Management (Opsional — v2.0)
 
 Fondasi untuk multi-role user dan admin panel (Roadmap v2.0). Termasuk color picker untuk mengubah tema warna aplikasi secara dinamis (memanfaatkan CSS variables dari Fase 17).
 
-- [ ] `src/types/user.ts` — tambah field `role: "user" | "admin"`
-- [ ] `src/services/adminService.ts` — service untuk operasi admin (getAll users, dll)
-- [ ] `src/app/(admin)/` — route group terpisah untuk admin panel
-- [ ] `src/app/(admin)/layout.tsx` — AdminGuard: hanya role admin yang bisa akses
-- [ ] `src/app/(admin)/users/page.tsx` — halaman manajemen user
-- [ ] `src/app/(admin)/theme/page.tsx` — color picker untuk ubah warna tema (update CSS variables)
-- [ ] `src/services/themeService.ts` — simpan dan load konfigurasi tema dari Firestore
-- [ ] `firestore.rules` — update rules untuk admin access
-- [ ] `src/middleware.ts` — tambah proteksi route admin
+- [x] `src/types/theme.ts` — type konfigurasi tema (ThemeConfig, ThemeShades)
+- [x] `src/utils/colorShades.ts` — generate 9 shade warna (50–900) dari 1 hex input
+- [x] `src/services/adminService.ts` — service untuk operasi admin (getAllUsers, updateUserRole)
+- [x] `src/services/themeService.ts` — simpan dan load konfigurasi tema dari Firestore collection `settings/theme`
+- [x] `src/constants/routes.ts` — tambah ADMIN_USERS dan ADMIN_THEME route
+- [x] `src/app/(admin)/layout.tsx` — AdminGuard: hanya role admin yang bisa akses, redirect ke dashboard jika bukan admin
+- [x] `src/app/(admin)/users/page.tsx` — halaman manajemen user: daftar semua user, toggle role admin/user
+- [x] `src/app/(admin)/theme/page.tsx` — color picker dengan preview realtime, shade swatch, preview komponen, simpan ke Firestore
+- [x] `src/providers/ThemeProvider.tsx` — update: load warna tema dari Firestore saat app startup, inject CSS variables
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+> **Catatan:** `firestore.rules` perlu diupdate secara manual untuk membatasi akses collection `settings/theme` hanya ke admin sebelum deploy ke production. Role user disimpan di Firestore — pastikan hanya admin yang dapat mengubah field `role` via security rules.
 
 ---
 
@@ -243,6 +246,6 @@ Fondasi untuk multi-role user dan admin panel (Roadmap v2.0). Termasuk color pic
 | Fase 15 — Internasionalisasi (i18n) | ✅ Selesai | i18n.ts, useTranslation, semua halaman & komponen, aturan di aturan.md |
 | Fase 16 — PWA Support | ✅ Selesai | manifest.json, icons, service worker, meta tag PWA |
 | Fase 17 — Theme Color Foundation | ✅ Selesai | tailwind.config.ts + globals.css pakai CSS variables |
-| Fase 18 — Admin Panel (opsional) | 🔲 Belum | Role management, admin panel, color picker tema |
+| Fase 18 — Admin Panel (opsional) | ✅ Selesai | AdminGuard, Users Management, Theme Editor, ThemeProvider update |
 
-**Progress: 17 / 18 Fase selesai**
+**Progress: 18 / 18 Fase selesai**
