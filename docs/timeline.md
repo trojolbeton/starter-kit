@@ -259,6 +259,84 @@ Memisahkan preferensi UI admin panel (bahasa dan dark mode) dari preferensi clie
 
 ---
 
+## 🔲 Fase 21 — Admin: Tambah User Baru
+
+Menambahkan kemampuan admin untuk membuat user baru langsung dari panel admin.
+
+- [ ] `src/services/adminService.ts` — tambah fungsi `createUser` (email, password, displayName, role) via Firebase Auth REST API atau Admin SDK callable
+- [ ] `src/app/(admin)/admin/users/page.tsx` — tambah tombol "Tambah User" dan modal form (email, password, display name, role)
+- [ ] `src/components/admin/CreateUserModal.tsx` — komponen modal form tambah user baru
+- [ ] `src/constants/i18n.ts` — tambah key terjemahan untuk form tambah user (id + en)
+- [ ] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+---
+
+## 🔲 Fase 22 — Admin: Settings Menu + Halaman General
+
+Merestrukturisasi navigasi admin dengan mengelompokkan konfigurasi di bawah menu Settings, dan menambahkan halaman General untuk konfigurasi dasar aplikasi.
+
+- [ ] `src/constants/routes.ts` — tambah `ADMIN_SETTINGS_THEME` dan `ADMIN_SETTINGS_GENERAL` route, route lama `/admin/theme` diarahkan ulang
+- [ ] `src/components/admin/AdminSidebar.tsx` — ganti menu "Theme" menjadi menu "Settings" dengan submenu accordion: Theme dan General
+- [ ] `src/app/(admin)/admin/settings/theme/page.tsx` — pindahkan halaman theme ke route baru
+- [ ] `src/app/(admin)/admin/settings/general/page.tsx` — halaman baru: form app name (disimpan ke Firestore `settings/general`) dan upload favicon (ke Firebase Storage, URL disimpan ke Firestore)
+- [ ] `src/services/generalService.ts` — service untuk baca/tulis konfigurasi general ke Firestore
+- [ ] `src/providers/ThemeProvider.tsx` (atau layout) — baca `app name` dari Firestore dan inject ke `<title>` serta favicon
+- [ ] `src/constants/i18n.ts` — tambah key terjemahan untuk menu Settings, General, dan field-field halaman General (id + en)
+- [ ] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+---
+
+## 🔲 Fase 23 — Admin: Menu Management
+
+Menambahkan halaman menu management di admin panel agar admin dapat mengatur menu mana yang tampil di bottom navigation client app beserta urutannya, tanpa mengubah kode.
+
+Pendekatan: data menu disimpan di Firestore collection `settings/menus`. Route tetap hardcoded di kode, admin hanya mengontrol visibilitas dan urutan.
+
+- [ ] `src/types/menu.ts` — type `MenuConfig` (route, label, icon, visible, order)
+- [ ] `src/services/menuService.ts` — baca/tulis konfigurasi menu ke Firestore `settings/menus`, seed data default jika collection kosong
+- [ ] `src/app/(admin)/admin/menus/page.tsx` — halaman menu management: tabel daftar menu, toggle visible, input order, save
+- [ ] `src/constants/routes.ts` — tambah `ADMIN_MENUS` route
+- [ ] `src/components/admin/AdminSidebar.tsx` — tambah menu "Menus" di sidebar admin
+- [ ] `src/hooks/useMenuConfig.ts` — hook di client app untuk baca konfigurasi menu dari Firestore
+- [ ] `src/components/layout/BottomNavigation.tsx` — update: render menu berdasarkan data dari `useMenuConfig`, sorted by order, filtered by visible
+- [ ] `src/constants/i18n.ts` — tambah key terjemahan untuk halaman menu management (id + en)
+- [ ] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+---
+
+## 🔲 Fase 24 — Admin: Group Management
+
+Menambahkan sistem group untuk mengontrol akses menu per user. Admin bebas membuat group dengan nama apapun, setiap group memiliki daftar menu yang diizinkan. User bisa masuk ke beberapa group sekaligus.
+
+Pendekatan: data group disimpan di Firestore collection `groups`. Field `groupIds` ditambahkan ke dokumen user. Client app menggabungkan `allowedMenus` dari semua group yang diikuti user, ditambah menu default yang selalu tampil.
+
+- [ ] `src/types/group.ts` — type `GroupConfig` (id, name, description, allowedMenus, createdAt)
+- [ ] `src/services/groupService.ts` — CRUD group di Firestore, fungsi assign/remove user dari group
+- [ ] `src/app/(admin)/admin/groups/page.tsx` — halaman list group: tabel, buat group baru, hapus group
+- [ ] `src/app/(admin)/admin/groups/[id]/page.tsx` — halaman detail/edit group: edit nama & deskripsi, checklist menu yang diizinkan, daftar anggota
+- [ ] `src/constants/routes.ts` — tambah `ADMIN_GROUPS` route
+- [ ] `src/components/admin/AdminSidebar.tsx` — tambah menu "Groups" di sidebar admin
+- [ ] `src/app/(admin)/admin/users/page.tsx` — tambah kolom group + aksi assign/remove user dari group
+- [ ] `src/hooks/useMenuAccess.ts` — hook client: baca groupIds user → ambil allowedMenus dari semua group → union + tambah menu default (profile, notifikasi, settings)
+- [ ] `src/components/layout/BottomNavigation.tsx` — update: filter menu pakai `useMenuAccess`
+- [ ] `src/constants/i18n.ts` — tambah key terjemahan untuk halaman group management (id + en)
+- [ ] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+> **Menu default** (selalu tampil terlepas dari group): profile, notifikasi, settings. User tanpa group hanya mendapat menu default.
+
+---
+
+## 🔲 Fase 25 — Installer Script & README
+
+Script standalone interaktif untuk mempermudah developer baru setup project dari awal, lengkap dengan dokumentasi instalasi.
+
+- [ ] `scripts/create-app.mjs` — script Node.js standalone: `git clone` repo ke folder baru, reset remote origin, opsional set remote baru milik developer, `npm install`, tanya nilai env satu per satu, tulis `.env.local`
+- [ ] Validasi input: field wajib tidak boleh kosong
+- [ ] `README.md` — dokumentasi step by step untuk developer baru: prerequisite (Node.js, Git), cara download dan jalankan `create-app.mjs`, cara mulai development
+- [ ] `.gitignore` — pastikan `.env.local` sudah di-ignore (verifikasi)
+
+---
+
 ## Progress
 
 | Fase | Status | Keterangan |
@@ -283,5 +361,10 @@ Memisahkan preferensi UI admin panel (bahasa dan dark mode) dari preferensi clie
 | Fase 18 — Admin Panel (opsional) | ✅ Selesai | AdminGuard, Users Management, Theme Editor, ThemeProvider update |
 | Fase 19 — Admin Panel Web Terpisah | ✅ Selesai | Login khusus admin, sidebar navigasi, layout desktop, tabel users |
 | Fase 20 — Admin Panel Preferensi Independen | ✅ Selesai | adminUiStore, AdminThemeProvider, toggle bahasa & dark mode di sidebar |
+| Fase 21 — Admin: Tambah User Baru | 🔲 Rencana | Form modal tambah user, createUser service |
+| Fase 22 — Admin: Settings Menu + General Page | 🔲 Rencana | Submenu Settings (Theme + General), app name + favicon |
+| Fase 23 — Admin: Menu Management | 🔲 Rencana | Toggle visible & urutan menu bottom nav dari Firestore |
+| Fase 24 — Admin: Group Management | 🔲 Rencana | CRUD group, assign user ke group, akses menu per group |
+| Fase 25 — Installer Script & README | 🔲 Rencana | Script standalone clone repo + setup .env.local, README instalasi |
 
-**Progress: 20 / 20 Fase selesai**
+**Progress: 20 / 25 Fase selesai**
