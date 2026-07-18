@@ -119,6 +119,33 @@ export const translations = {
     "admin.theme.saveFail": "Gagal menyimpan tema",
     "admin.theme.loadFail": "Gagal memuat konfigurasi tema",
 
+    // Admin — Settings nav
+    "admin.sidebar.settings": "Pengaturan",
+    "admin.sidebar.settings.theme": "Tema",
+    "admin.sidebar.settings.general": "General",
+
+    // Admin — General
+    "admin.general.title": "General",
+    "admin.general.subtitle": "Konfigurasi dasar aplikasi",
+    "admin.general.appNameLabel": "Nama Aplikasi",
+    "admin.general.appNamePlaceholder": "Nama aplikasi kamu",
+    "admin.general.appNameHint": "Ditampilkan di tab browser dan title halaman.",
+    "admin.general.save": "Simpan",
+    "admin.general.saving": "Menyimpan...",
+    "admin.general.unsaved": "Perubahan belum disimpan",
+    "admin.general.saveSuccess": "Konfigurasi berhasil disimpan",
+    "admin.general.saveFail": "Gagal menyimpan konfigurasi",
+    "admin.general.loadFail": "Gagal memuat konfigurasi",
+    "admin.general.faviconLabel": "Favicon",
+    "admin.general.faviconCurrent": "Favicon aktif",
+    "admin.general.faviconNone": "Belum ada favicon",
+    "admin.general.faviconHint": "Format: .ico, .png, .svg, .webp — disarankan 32×32px",
+    "admin.general.faviconUpload": "Upload Favicon",
+    "admin.general.faviconUploading": "Mengupload...",
+    "admin.general.faviconSuccess": "Favicon berhasil diperbarui",
+    "admin.general.faviconFail": "Gagal mengupload favicon",
+    "admin.general.faviconTypeError": "Format file tidak didukung. Gunakan .ico, .png, .svg, atau .webp",
+
     // Admin — Tambah User
     "admin.users.create.title": "Tambah Pengguna Baru",
     "admin.users.create.subtitle": "Buat akun Firebase Auth dan profil Firestore",
@@ -253,6 +280,33 @@ export const translations = {
     "admin.theme.saveSuccess": "Theme saved successfully",
     "admin.theme.saveFail": "Failed to save theme",
     "admin.theme.loadFail": "Failed to load theme configuration",
+
+    // Admin — Settings nav
+    "admin.sidebar.settings": "Settings",
+    "admin.sidebar.settings.theme": "Theme",
+    "admin.sidebar.settings.general": "General",
+
+    // Admin — General
+    "admin.general.title": "General",
+    "admin.general.subtitle": "Basic application configuration",
+    "admin.general.appNameLabel": "App Name",
+    "admin.general.appNamePlaceholder": "Your app name",
+    "admin.general.appNameHint": "Displayed in the browser tab and page title.",
+    "admin.general.save": "Save",
+    "admin.general.saving": "Saving...",
+    "admin.general.unsaved": "Changes not saved",
+    "admin.general.saveSuccess": "Configuration saved successfully",
+    "admin.general.saveFail": "Failed to save configuration",
+    "admin.general.loadFail": "Failed to load configuration",
+    "admin.general.faviconLabel": "Favicon",
+    "admin.general.faviconCurrent": "Current favicon",
+    "admin.general.faviconNone": "No favicon set",
+    "admin.general.faviconHint": "Format: .ico, .png, .svg, .webp — recommended 32×32px",
+    "admin.general.faviconUpload": "Upload Favicon",
+    "admin.general.faviconUploading": "Uploading...",
+    "admin.general.faviconSuccess": "Favicon updated successfully",
+    "admin.general.faviconFail": "Failed to upload favicon",
+    "admin.general.faviconTypeError": "File format not supported. Use .ico, .png, .svg, or .webp",
 
     // Admin — Create User
     "admin.users.create.title": "Add New User",

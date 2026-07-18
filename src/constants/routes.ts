@@ -13,6 +13,15 @@ export const ROUTES = {
   // Admin — route group (admin) tidak menjadi bagian URL
   ADMIN_LOGIN: "/admin/login",
   ADMIN_USERS: "/admin/users",
+
+  // Admin — Settings submenu
+  ADMIN_SETTINGS_THEME: "/admin/settings/theme",
+  ADMIN_SETTINGS_GENERAL: "/admin/settings/general",
+
+  /**
+   * @deprecated Gunakan ADMIN_SETTINGS_THEME.
+   * Dijaga untuk backward compatibility redirect jika ada link lama.
+   */
   ADMIN_THEME: "/admin/theme",
 } as const;
 

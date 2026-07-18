@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthStore } from "@/store/authStore";
@@ -10,12 +11,6 @@ import { useAdminUiStore } from "@/store/adminUiStore";
 import { ROUTES } from "@/constants/routes";
 import { Avatar } from "@/components/ui/Avatar";
 
-interface NavItem {
-  href: string;
-  label: string;
-  icon: React.ReactNode;
-}
-
 function UsersIcon() {
   return (
     <svg className="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -24,10 +19,27 @@ function UsersIcon() {
   );
 }
 
-function ThemeIcon() {
+function SettingsIcon() {
   return (
     <svg className="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+  );
+}
+
+function ThemeIcon() {
+  return (
+    <svg className="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
       <path strokeLinecap="round" strokeLinejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+    </svg>
+  );
+}
+
+function GeneralIcon() {
+  return (
+    <svg className="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
     </svg>
   );
 }
@@ -56,6 +68,22 @@ function ChevronLeftIcon() {
   );
 }
 
+function ChevronDownIcon({ open }: { open: boolean }) {
+  return (
+    <svg
+      className={["h-4 w-4 flex-shrink-0 transition-transform duration-200", open ? "rotate-180" : ""].join(" ")}
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      strokeWidth={2}
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
+    </svg>
+  );
+}
+
+const SETTINGS_SUBROUTES = [ROUTES.ADMIN_SETTINGS_THEME, ROUTES.ADMIN_SETTINGS_GENERAL];
+
 export function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -67,10 +95,9 @@ export function AdminSidebar() {
   const collapsed = useAdminUiStore((state) => state.sidebarCollapsed);
   const setCollapsed = useAdminUiStore((state) => state.setSidebarCollapsed);
 
-  const navItems: NavItem[] = [
-    { href: ROUTES.ADMIN_USERS, label: t("admin.sidebar.users"), icon: <UsersIcon /> },
-    { href: ROUTES.ADMIN_THEME, label: t("admin.sidebar.theme"), icon: <ThemeIcon /> },
-  ];
+  // Settings submenu open jika salah satu subpage aktif, atau dibuka manual
+  const isSettingsActive = SETTINGS_SUBROUTES.includes(pathname as typeof ROUTES.ADMIN_SETTINGS_THEME);
+  const [settingsOpen, setSettingsOpen] = useState(isSettingsActive);
 
   const handleLogout = async () => {
     try {
@@ -91,7 +118,6 @@ export function AdminSidebar() {
       {/* Logo / Brand */}
       <div className="flex h-16 items-center border-b border-gray-200 px-3 dark:border-gray-700">
         {collapsed ? (
-          /* Collapsed: logo icon bisa diklik untuk expand */
           <button
             onClick={() => setCollapsed(false)}
             className="flex w-full items-center justify-center"
@@ -104,7 +130,6 @@ export function AdminSidebar() {
             </div>
           </button>
         ) : (
-          /* Expanded: logo + title + collapse button */
           <div className="flex w-full items-center gap-2 px-3">
             <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary-600 text-white">
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -128,35 +153,103 @@ export function AdminSidebar() {
       {/* Nav */}
       <nav className="flex-1 overflow-y-auto px-2 py-4" aria-label="Admin navigation">
         <ul className="space-y-1" role="list">
-          {navItems.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
+          {/* Users */}
+          <li>
+            <Link
+              href={ROUTES.ADMIN_USERS}
+              className={[
+                "flex items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                collapsed ? "justify-center" : "gap-3",
+                pathname === ROUTES.ADMIN_USERS
+                  ? "bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-400"
+                  : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100",
+              ].join(" ")}
+              aria-current={pathname === ROUTES.ADMIN_USERS ? "page" : undefined}
+              title={collapsed ? t("admin.sidebar.users") : undefined}
+            >
+              <UsersIcon />
+              {!collapsed && t("admin.sidebar.users")}
+            </Link>
+          </li>
+
+          {/* Settings — accordion */}
+          <li>
+            {collapsed ? (
+              /* Collapsed: ikon Settings langsung link ke halaman pertama submenu */
+              <Link
+                href={ROUTES.ADMIN_SETTINGS_THEME}
+                className={[
+                  "flex items-center justify-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                  isSettingsActive
+                    ? "bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-400"
+                    : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100",
+                ].join(" ")}
+                title={t("admin.sidebar.settings")}
+              >
+                <SettingsIcon />
+              </Link>
+            ) : (
+              <>
+                {/* Accordion trigger */}
+                <button
+                  onClick={() => setSettingsOpen((prev) => !prev)}
                   className={[
-                    "flex items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                    collapsed ? "justify-center" : "gap-3",
-                    isActive
+                    "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                    isSettingsActive
                       ? "bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-400"
                       : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100",
                   ].join(" ")}
-                  aria-current={isActive ? "page" : undefined}
-                  title={collapsed ? item.label : undefined}
+                  aria-expanded={settingsOpen}
                 >
-                  {item.icon}
-                  {!collapsed && item.label}
-                </Link>
-              </li>
-            );
-          })}
+                  <SettingsIcon />
+                  <span className="flex-1 text-left">{t("admin.sidebar.settings")}</span>
+                  <ChevronDownIcon open={settingsOpen} />
+                </button>
+
+                {/* Submenu */}
+                {settingsOpen && (
+                  <ul className="mt-1 space-y-0.5 pl-4" role="list">
+                    <li>
+                      <Link
+                        href={ROUTES.ADMIN_SETTINGS_THEME}
+                        className={[
+                          "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                          pathname === ROUTES.ADMIN_SETTINGS_THEME
+                            ? "bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-400"
+                            : "text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100",
+                        ].join(" ")}
+                        aria-current={pathname === ROUTES.ADMIN_SETTINGS_THEME ? "page" : undefined}
+                      >
+                        <ThemeIcon />
+                        {t("admin.sidebar.settings.theme")}
+                      </Link>
+                    </li>
+                    <li>
+                      <Link
+                        href={ROUTES.ADMIN_SETTINGS_GENERAL}
+                        className={[
+                          "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                          pathname === ROUTES.ADMIN_SETTINGS_GENERAL
+                            ? "bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-400"
+                            : "text-gray-500 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100",
+                        ].join(" ")}
+                        aria-current={pathname === ROUTES.ADMIN_SETTINGS_GENERAL ? "page" : undefined}
+                      >
+                        <GeneralIcon />
+                        {t("admin.sidebar.settings.general")}
+                      </Link>
+                    </li>
+                  </ul>
+                )}
+              </>
+            )}
+          </li>
         </ul>
       </nav>
 
       {/* Footer */}
       <div className="border-t border-gray-200 p-2 dark:border-gray-700">
         {collapsed ? (
-          /* Collapsed footer: avatar only, klik untuk expand */
           <button
             onClick={() => setCollapsed(false)}
             className="flex w-full items-center justify-center rounded-lg py-2 transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"

@@ -280,18 +280,19 @@ Menambahkan kemampuan admin untuk membuat user baru langsung dari panel admin.
 
 ---
 
-## 🔲 Fase 22 — Admin: Settings Menu + Halaman General
+## ✅ Fase 22 — Admin: Settings Menu + Halaman General
 
 Merestrukturisasi navigasi admin dengan mengelompokkan konfigurasi di bawah menu Settings, dan menambahkan halaman General untuk konfigurasi dasar aplikasi.
 
-- [ ] `src/constants/routes.ts` — tambah `ADMIN_SETTINGS_THEME` dan `ADMIN_SETTINGS_GENERAL` route, route lama `/admin/theme` diarahkan ulang
-- [ ] `src/components/admin/AdminSidebar.tsx` — ganti menu "Theme" menjadi menu "Settings" dengan submenu accordion: Theme dan General
-- [ ] `src/app/(admin)/admin/settings/theme/page.tsx` — pindahkan halaman theme ke route baru
-- [ ] `src/app/(admin)/admin/settings/general/page.tsx` — halaman baru: form app name (disimpan ke Firestore `settings/general`) dan upload favicon (ke Firebase Storage, URL disimpan ke Firestore)
-- [ ] `src/services/generalService.ts` — service untuk baca/tulis konfigurasi general ke Firestore
-- [ ] `src/providers/ThemeProvider.tsx` (atau layout) — baca `app name` dari Firestore dan inject ke `<title>` serta favicon
-- [ ] `src/constants/i18n.ts` — tambah key terjemahan untuk menu Settings, General, dan field-field halaman General (id + en)
-- [ ] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+- [x] `src/constants/routes.ts` — tambah `ADMIN_SETTINGS_THEME` dan `ADMIN_SETTINGS_GENERAL` route, route lama `/admin/theme` di-redirect ke `/admin/settings/theme`
+- [x] `src/components/admin/AdminSidebar.tsx` — ganti menu "Theme" menjadi menu "Settings" dengan submenu accordion: Theme dan General; collapsed mode link langsung ke Settings Theme
+- [x] `src/app/(admin)/admin/settings/theme/page.tsx` — halaman theme dipindah ke route baru
+- [x] `src/app/(admin)/admin/settings/general/page.tsx` — halaman baru: form app name (disimpan ke Firestore `settings/general`) dan upload favicon (ke Firebase Storage, URL disimpan ke Firestore)
+- [x] `src/app/(admin)/admin/theme/page.tsx` — halaman lama diubah jadi server redirect ke `/admin/settings/theme`
+- [x] `src/services/generalService.ts` — service baca/tulis konfigurasi general (appName, faviconUrl) ke Firestore dan upload favicon ke Storage
+- [x] `src/providers/ThemeProvider.tsx` — baca `appName` dan `faviconUrl` dari Firestore saat startup, inject ke `document.title` dan `<link rel="icon">`
+- [x] `src/constants/i18n.ts` — tambah 23 key terjemahan untuk menu Settings, General, dan field-field halaman General (id + en)
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
 
 ---
 
@@ -371,9 +372,9 @@ Script standalone interaktif untuk mempermudah developer baru setup project dari
 | Fase 19 — Admin Panel Web Terpisah | ✅ Selesai | Login khusus admin, sidebar navigasi, layout desktop, tabel users |
 | Fase 20 — Admin Panel Preferensi Independen | ✅ Selesai | adminUiStore, AdminThemeProvider, toggle bahasa & dark mode di sidebar |
 | Fase 21 — Admin: Tambah User Baru | ✅ Selesai | createUser via REST API, CreateUserModal, AuthProvider fix |
-| Fase 22 — Admin: Settings Menu + General Page | 🔲 Rencana | Submenu Settings (Theme + General), app name + favicon |
+| Fase 22 — Admin: Settings Menu + General Page | ✅ Selesai | Submenu Settings accordion (Theme + General), generalService, ThemeProvider update |
 | Fase 23 — Admin: Menu Management | 🔲 Rencana | Toggle visible & urutan menu bottom nav dari Firestore |
 | Fase 24 — Admin: Group Management | 🔲 Rencana | CRUD group, assign user ke group, akses menu per group |
 | Fase 25 — Installer Script & README | 🔲 Rencana | Script standalone clone repo + setup .env.local, README instalasi |
 
-**Progress: 20 / 25 Fase selesai**
+**Progress: 21 / 25 Fase selesai**

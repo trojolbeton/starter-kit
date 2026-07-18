@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useUiStore } from "@/store/uiStore";
 import { themeService, DEFAULT_PRIMARY_COLOR } from "@/services/themeService";
+import { generalService } from "@/services/generalService";
 import { generateShades, applyThemeShades } from "@/utils/colorShades";
 
 /**
@@ -10,6 +11,7 @@ import { generateShades, applyThemeShades } from "@/utils/colorShades";
  * 1. Class "dark" ke <html> berdasarkan state theme dari uiStore.
  * 2. CSS variables warna primary dari konfigurasi tema di Firestore.
  *    Fallback ke warna default jika Firestore belum ada konfigurasi.
+ * 3. Document title dan favicon dari konfigurasi general di Firestore.
  */
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const theme = useUiStore((state) => state.theme);
@@ -38,6 +40,31 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     };
 
     loadTheme();
+  }, []);
+
+  // Load app name dan favicon dari Firestore saat app pertama kali dimuat
+  useEffect(() => {
+    const loadGeneral = async () => {
+      try {
+        const config = await generalService.getConfig();
+        if (config?.appName) {
+          document.title = config.appName;
+        }
+        if (config?.faviconUrl) {
+          let link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
+          if (!link) {
+            link = document.createElement("link");
+            link.rel = "icon";
+            document.head.appendChild(link);
+          }
+          link.href = config.faviconUrl;
+        }
+      } catch {
+        // Gagal load general config — biarkan default dari layout.tsx tetap berlaku
+      }
+    };
+
+    loadGeneral();
   }, []);
 
   return <>{children}</>;
