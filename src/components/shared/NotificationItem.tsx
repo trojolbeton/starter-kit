@@ -54,7 +54,7 @@ export const NotificationItem = ({
           <p
             className={cn(
               "text-sm truncate",
-              isUnread ? "font-semibold text-gray-900 dark:text-gray-100" : "font-medium text-gray-700 dark:text-gray-300"
+              isUnread ? "font-semibold text-font" : "font-medium text-gray-700 dark:text-gray-300"
             )}
           >
             {notification.title}

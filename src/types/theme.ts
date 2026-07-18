@@ -3,6 +3,8 @@ import { Timestamp } from "firebase/firestore";
 export interface ThemeConfig {
   /** Primary color dalam format hex, misal "#2563eb" */
   primaryColor: string;
+  /** Warna font utama dalam format hex, misal "#111827" */
+  fontColor?: string;
   createdAt?: Timestamp;
   updatedAt?: Timestamp;
   updatedBy?: string;

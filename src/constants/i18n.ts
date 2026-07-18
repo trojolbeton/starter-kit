@@ -148,6 +148,11 @@ export const translations = {
     "admin.general.faviconSizeInfo": "Maksimal 500 KB. Format: .ico, .png, .svg, .webp — disarankan 32×32px",
     "admin.general.faviconSizeError": "Ukuran file melebihi 500 KB. Pilih file yang lebih kecil.",
 
+    // Admin — Theme (font color)
+    "admin.theme.fontColorLabel": "Warna Font",
+    "admin.theme.fontColorHint": "Warna teks utama di seluruh aplikasi",
+    "admin.theme.fontColorReset": "Reset Font",
+
     // Admin — Tambah User
     "admin.users.create.title": "Tambah Pengguna Baru",
     "admin.users.create.subtitle": "Buat akun Firebase Auth dan profil Firestore",
@@ -311,6 +316,11 @@ export const translations = {
     "admin.general.faviconTypeError": "File format not supported. Use .ico, .png, .svg, or .webp",
     "admin.general.faviconSizeInfo": "Max 500 KB. Format: .ico, .png, .svg, .webp — recommended 32×32px",
     "admin.general.faviconSizeError": "File size exceeds 500 KB. Please choose a smaller file.",
+
+    // Admin — Theme (font color)
+    "admin.theme.fontColorLabel": "Font Color",
+    "admin.theme.fontColorHint": "Main text color across the entire app",
+    "admin.theme.fontColorReset": "Reset Font",
 
     // Admin — Create User
     "admin.users.create.title": "Add New User",

@@ -110,3 +110,14 @@ export function applyThemeShades(shades: ThemeShades): void {
     root.style.setProperty(`--color-primary-${shade}`, value);
   }
 }
+
+/**
+ * Terapkan warna font ke CSS variable --color-font-custom di document root.
+ * Nilai ini hanya berlaku di light mode — dark mode selalu override ke warna
+ * terang via class .dark di globals.css, sehingga inline style tidak menimpa.
+ *
+ * @param color - Warna font dalam format hex, misal "#111827"
+ */
+export function applyFontColor(color: string): void {
+  document.documentElement.style.setProperty("--color-font-custom", color);
+}

@@ -296,7 +296,22 @@ Merestrukturisasi navigasi admin dengan mengelompokkan konfigurasi di bawah menu
 
 ---
 
-## 🔲 Fase 23 — Admin: Menu Management
+## ✅ Fase 23 — Admin: Kustomisasi Warna Font
+
+Menambahkan pilihan warna font di halaman Theme agar admin dapat mengubah warna teks utama aplikasi secara dinamis, berlaku ke seluruh app (user-facing dan admin).
+
+- [x] `src/types/theme.ts` — tambah field `fontColor?: string` ke `ThemeConfig`
+- [x] `src/services/themeService.ts` — tambah `DEFAULT_FONT_COLOR`, update `saveTheme` untuk menyimpan `fontColor`
+- [x] `src/utils/colorShades.ts` — tambah fungsi `applyFontColor(color)` yang set CSS variable `--color-font`
+- [x] `src/app/globals.css` — tambah `--color-font: #111827` sebagai default, `body` pakai `color: var(--color-font)`
+- [x] `src/providers/ThemeProvider.tsx` — load `fontColor` dari Firestore saat startup dan apply ke `--color-font`
+- [x] `src/app/(admin)/admin/settings/theme/page.tsx` — tambah color picker kedua untuk font color, preview teks langsung, tombol Reset Font, tombol Save mengirim kedua warna
+- [x] `src/constants/i18n.ts` — tambah key `fontColorLabel`, `fontColorHint`, `fontColorReset` (id + en)
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+---
+
+## 🔲 Fase 24 — Admin: Menu Management
 
 Menambahkan halaman menu management di admin panel agar admin dapat mengatur menu mana yang tampil di bottom navigation client app beserta urutannya, tanpa mengubah kode.
 
@@ -314,7 +329,7 @@ Pendekatan: data menu disimpan di Firestore collection `settings/menus`. Route t
 
 ---
 
-## 🔲 Fase 24 — Admin: Group Management
+## 🔲 Fase 25 — Admin: Group Management
 
 Menambahkan sistem group untuk mengontrol akses menu per user. Admin bebas membuat group dengan nama apapun, setiap group memiliki daftar menu yang diizinkan. User bisa masuk ke beberapa group sekaligus.
 
@@ -336,7 +351,7 @@ Pendekatan: data group disimpan di Firestore collection `groups`. Field `groupId
 
 ---
 
-## 🔲 Fase 25 — Installer Script & README
+## 🔲 Fase 26 — Installer Script & README
 
 Script standalone interaktif untuk mempermudah developer baru setup project dari awal, lengkap dengan dokumentasi instalasi.
 
@@ -373,8 +388,9 @@ Script standalone interaktif untuk mempermudah developer baru setup project dari
 | Fase 20 — Admin Panel Preferensi Independen | ✅ Selesai | adminUiStore, AdminThemeProvider, toggle bahasa & dark mode di sidebar |
 | Fase 21 — Admin: Tambah User Baru | ✅ Selesai | createUser via REST API, CreateUserModal, AuthProvider fix |
 | Fase 22 — Admin: Settings Menu + General Page | ✅ Selesai | Submenu Settings accordion (Theme + General), generalService, ThemeProvider update |
-| Fase 23 — Admin: Menu Management | 🔲 Rencana | Toggle visible & urutan menu bottom nav dari Firestore |
-| Fase 24 — Admin: Group Management | 🔲 Rencana | CRUD group, assign user ke group, akses menu per group |
-| Fase 25 — Installer Script & README | 🔲 Rencana | Script standalone clone repo + setup .env.local, README instalasi |
+| Fase 23 — Admin: Kustomisasi Warna Font | ✅ Selesai | fontColor picker, CSS variable --color-font, ThemeProvider update |
+| Fase 24 — Admin: Menu Management | 🔲 Rencana | Toggle visible & urutan menu bottom nav dari Firestore |
+| Fase 25 — Admin: Group Management | 🔲 Rencana | CRUD group, assign user ke group, akses menu per group |
+| Fase 26 — Installer Script & README | 🔲 Rencana | Script standalone clone repo + setup .env.local, README instalasi |
 
-**Progress: 21 / 25 Fase selesai**
+**Progress: 23 / 26 Fase selesai**

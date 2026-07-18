@@ -70,7 +70,7 @@ export default function ProfilePage() {
             onChange={handleAvatarChange}
           />
           <div className="text-center">
-            <p className="font-semibold text-gray-900 dark:text-gray-100">{user?.displayName || "—"}</p>
+            <p className="font-semibold text-font">{user?.displayName || "—"}</p>
             <p className="text-sm text-gray-500 dark:text-gray-400">{user?.email}</p>
           </div>
           <Badge variant={user?.role === "admin" ? "info" : "default"}>

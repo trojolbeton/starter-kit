@@ -27,6 +27,8 @@ const config: Config = {
           800: "var(--color-primary-800)",
           900: "var(--color-primary-900)",
         },
+        // Warna font diarahkan ke CSS variable agar dapat diubah runtime oleh admin panel
+        font: "var(--color-font)",
       },
     },
   },

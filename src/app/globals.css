@@ -7,7 +7,7 @@
   --foreground: #171717;
 
   /* Warna primary default — biru (Tailwind blue-*)
-   * Nilai ini dapat diubah runtime oleh admin panel (Fase 18)
+   * Nilai ini dapat diubah runtime oleh admin panel
    * tanpa perlu rebuild aplikasi. */
   --color-primary-50: #eff6ff;
   --color-primary-100: #dbeafe;
@@ -19,6 +19,12 @@
   --color-primary-700: #1d4ed8;
   --color-primary-800: #1e40af;
   --color-primary-900: #1e3a8a;
+
+  /* Warna font default — dapat diubah runtime oleh admin panel.
+   * --color-font-custom menyimpan pilihan admin (hanya berlaku di light mode).
+   * --color-font adalah nilai aktual yang dipakai komponen. */
+  --color-font-custom: #111827;
+  --color-font: var(--color-font-custom);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,9 +34,15 @@
   }
 }
 
+/* Dark mode (class-based via Tailwind) — paksa font color ke terang,
+ * mengabaikan pilihan admin agar teks tetap terbaca di background gelap. */
+.dark {
+  --color-font: #f9fafb;
+}
+
 html,
 body {
-  color: var(--foreground);
+  color: var(--color-font);
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
 }

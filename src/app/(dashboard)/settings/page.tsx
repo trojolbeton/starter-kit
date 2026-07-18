@@ -27,7 +27,7 @@ const SettingsRow = ({ label, description, action, onClick }: SettingsRowProps) 
     className="flex w-full items-center justify-between gap-4 py-3 text-left disabled:cursor-default"
   >
     <div>
-      <p className="text-sm font-medium text-gray-900 dark:text-gray-100">{label}</p>
+      <p className="text-sm font-medium text-font">{label}</p>
       {description && (
         <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">{description}</p>
       )}
@@ -104,7 +104,7 @@ export default function SettingsPage() {
           <div className="px-4 py-3 flex items-center gap-3 border-b border-gray-100 dark:border-gray-700">
             <Avatar src={user?.photoURL} name={user?.displayName} size="md" />
             <div className="min-w-0">
-              <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 truncate">
+              <p className="text-sm font-semibold text-font truncate">
                 {user?.displayName || "—"}
               </p>
               <p className="text-xs text-gray-500 dark:text-gray-400 truncate">{user?.email}</p>

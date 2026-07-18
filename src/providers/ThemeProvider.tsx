@@ -2,16 +2,18 @@
 
 import { useEffect } from "react";
 import { useUiStore } from "@/store/uiStore";
-import { themeService, DEFAULT_PRIMARY_COLOR } from "@/services/themeService";
+import { themeService, DEFAULT_PRIMARY_COLOR, DEFAULT_FONT_COLOR } from "@/services/themeService";
 import { generalService } from "@/services/generalService";
-import { generateShades, applyThemeShades } from "@/utils/colorShades";
+import { generateShades, applyThemeShades, applyFontColor } from "@/utils/colorShades";
 
 /**
  * ThemeProvider menerapkan:
  * 1. Class "dark" ke <html> berdasarkan state theme dari uiStore.
  * 2. CSS variables warna primary dari konfigurasi tema di Firestore.
  *    Fallback ke warna default jika Firestore belum ada konfigurasi.
- * 3. Document title dan favicon dari konfigurasi general di Firestore.
+ * 3. CSS variable --color-font dari konfigurasi tema di Firestore.
+ *    Fallback ke #111827 jika belum ada konfigurasi.
+ * 4. Document title dan favicon dari konfigurasi general di Firestore.
  */
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const theme = useUiStore((state) => state.theme);
@@ -34,6 +36,7 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
         const primaryColor = config?.primaryColor ?? DEFAULT_PRIMARY_COLOR;
         const shades = generateShades(primaryColor);
         applyThemeShades(shades);
+        applyFontColor(config?.fontColor ?? DEFAULT_FONT_COLOR);
       } catch {
         // Gagal load tema — biarkan CSS variables default dari globals.css tetap berlaku
       }
