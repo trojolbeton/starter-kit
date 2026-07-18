@@ -22,6 +22,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="id">
+      <head>
+        {/* Link favicon eksplisit agar ThemeProvider bisa meng-update href-nya secara dinamis */}
+        <link rel="icon" href="/favicon.ico" />
+      </head>
       <body>
         <AuthProvider>
           <ThemeProvider>

@@ -50,14 +50,14 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
         if (config?.appName) {
           document.title = config.appName;
         }
-        if (config?.faviconUrl) {
+        if (config?.faviconDataUrl) {
           let link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
           if (!link) {
             link = document.createElement("link");
             link.rel = "icon";
             document.head.appendChild(link);
           }
-          link.href = config.faviconUrl;
+          link.href = config.faviconDataUrl;
         }
       } catch {
         // Gagal load general config — biarkan default dari layout.tsx tetap berlaku

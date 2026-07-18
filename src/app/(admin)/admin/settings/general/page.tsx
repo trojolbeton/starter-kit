@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { generalService } from "@/services/generalService";
+import { generalService, MAX_FAVICON_SIZE } from "@/services/generalService";
 import { useAuthStore } from "@/store/authStore";
 import { useToast } from "@/hooks/useToast";
 import { useAdminTranslation } from "@/hooks/useAdminTranslation";
@@ -11,13 +11,21 @@ import { Spinner } from "@/components/ui/Spinner";
 
 const DEFAULT_APP_NAME = "Next Firebase Mobile Starter Kit";
 
+/** Format bytes ke string yang mudah dibaca (KB / MB) */
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 export default function AdminSettingsGeneralPage() {
   const { user } = useAuthStore();
   const { success, error } = useToast();
   const { t } = useAdminTranslation();
 
   const [appName, setAppName] = useState(DEFAULT_APP_NAME);
-  const [faviconUrl, setFaviconUrl] = useState<string | null>(null);
+  const [faviconDataUrl, setFaviconDataUrl] = useState<string | null>(null);
+  const [faviconFileSize, setFaviconFileSize] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [uploadingFavicon, setUploadingFavicon] = useState(false);
@@ -35,7 +43,7 @@ export default function AdminSettingsGeneralPage() {
           const name = config?.appName ?? DEFAULT_APP_NAME;
           setAppName(name);
           setSavedAppName(name);
-          setFaviconUrl(config?.faviconUrl ?? null);
+          setFaviconDataUrl(config?.faviconDataUrl ?? null);
           setLoading(false);
         }
       } catch {
@@ -59,11 +67,10 @@ export default function AdminSettingsGeneralPage() {
       setSaving(true);
       await generalService.saveConfig({
         appName: appName.trim(),
-        faviconUrl,
+        faviconDataUrl,
         updatedBy: user.id,
       });
       setSavedAppName(appName.trim());
-      // Update document title langsung
       document.title = appName.trim();
       success(t("admin.general.saveSuccess"));
     } catch {
@@ -77,32 +84,34 @@ export default function AdminSettingsGeneralPage() {
     const file = e.target.files?.[0];
     if (!file || !user) return;
 
-    // Validasi tipe file
-    const allowed = ["image/x-icon", "image/png", "image/svg+xml", "image/webp"];
-    if (!allowed.includes(file.type)) {
-      error(t("admin.general.faviconTypeError"));
+    // Validasi ukuran di sisi client sebelum konversi
+    if (file.size > MAX_FAVICON_SIZE) {
+      error(t("admin.general.faviconSizeError"));
+      if (fileInputRef.current) fileInputRef.current.value = "";
       return;
     }
 
     try {
       setUploadingFavicon(true);
-      const url = await generalService.uploadFavicon(file);
-      setFaviconUrl(url);
 
-      // Simpan langsung setelah upload
+      const dataUrl = await generalService.faviconToDataUrl(file);
+      setFaviconDataUrl(dataUrl);
+      setFaviconFileSize(file.size);
+
+      // Simpan langsung ke Firestore setelah konversi
       await generalService.saveConfig({
         appName: appName.trim(),
-        faviconUrl: url,
+        faviconDataUrl: dataUrl,
         updatedBy: user.id,
       });
 
-      // Update favicon di browser langsung
+      // Update favicon di browser tab langsung
       const link = document.querySelector<HTMLLinkElement>("link[rel~='icon']");
-      if (link) link.href = url;
+      if (link) link.href = dataUrl;
 
       success(t("admin.general.faviconSuccess"));
-    } catch {
-      error(t("admin.general.faviconFail"));
+    } catch (err) {
+      error(err instanceof Error ? err.message : t("admin.general.faviconFail"));
     } finally {
       setUploadingFavicon(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -169,16 +178,21 @@ export default function AdminSettingsGeneralPage() {
 
         {/* Favicon */}
         <div className="rounded-xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-900">
-          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+          <h2 className="mb-1 text-sm font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
             {t("admin.general.faviconLabel")}
           </h2>
 
+          {/* Info batas ukuran */}
+          <p className="mb-4 text-xs text-gray-400 dark:text-gray-500">
+            {t("admin.general.faviconSizeInfo")}
+          </p>
+
           {/* Preview */}
           <div className="mb-4 flex items-center gap-4">
-            {faviconUrl ? (
+            {faviconDataUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={faviconUrl}
+                src={faviconDataUrl}
                 alt="Favicon preview"
                 className="h-10 w-10 rounded border border-gray-200 object-contain dark:border-gray-700"
               />
@@ -191,11 +205,17 @@ export default function AdminSettingsGeneralPage() {
             )}
             <div>
               <p className="text-sm text-gray-700 dark:text-gray-300">
-                {faviconUrl ? t("admin.general.faviconCurrent") : t("admin.general.faviconNone")}
+                {faviconDataUrl ? t("admin.general.faviconCurrent") : t("admin.general.faviconNone")}
               </p>
-              <p className="text-xs text-gray-400 dark:text-gray-500">
-                {t("admin.general.faviconHint")}
-              </p>
+              {faviconFileSize !== null ? (
+                <p className="text-xs text-gray-400 dark:text-gray-500">
+                  {formatBytes(faviconFileSize)}
+                </p>
+              ) : (
+                <p className="text-xs text-gray-400 dark:text-gray-500">
+                  {t("admin.general.faviconHint")}
+                </p>
+              )}
             </div>
           </div>
 

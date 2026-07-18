@@ -145,6 +145,8 @@ export const translations = {
     "admin.general.faviconSuccess": "Favicon berhasil diperbarui",
     "admin.general.faviconFail": "Gagal mengupload favicon",
     "admin.general.faviconTypeError": "Format file tidak didukung. Gunakan .ico, .png, .svg, atau .webp",
+    "admin.general.faviconSizeInfo": "Maksimal 500 KB. Format: .ico, .png, .svg, .webp — disarankan 32×32px",
+    "admin.general.faviconSizeError": "Ukuran file melebihi 500 KB. Pilih file yang lebih kecil.",
 
     // Admin — Tambah User
     "admin.users.create.title": "Tambah Pengguna Baru",
@@ -307,6 +309,8 @@ export const translations = {
     "admin.general.faviconSuccess": "Favicon updated successfully",
     "admin.general.faviconFail": "Failed to upload favicon",
     "admin.general.faviconTypeError": "File format not supported. Use .ico, .png, .svg, or .webp",
+    "admin.general.faviconSizeInfo": "Max 500 KB. Format: .ico, .png, .svg, .webp — recommended 32×32px",
+    "admin.general.faviconSizeError": "File size exceeds 500 KB. Please choose a smaller file.",
 
     // Admin — Create User
     "admin.users.create.title": "Add New User",
