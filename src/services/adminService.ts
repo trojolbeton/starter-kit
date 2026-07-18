@@ -167,11 +167,31 @@ class AdminService {
   }
 
   /**
-   * Hapus user dari Firestore.
-   * Catatan: ini hanya menghapus dokumen Firestore, bukan akun Firebase Auth.
+   * Hapus user dari Firebase Authentication (via API route server-side)
+   * dan dokumen dari Firestore.
    */
   async deleteUser(userId: string): Promise<void> {
     try {
+      const adminUser = auth.currentUser;
+      if (!adminUser) throw new Error("Admin tidak terautentikasi.");
+
+      // 1. Dapatkan idToken admin untuk verifikasi server-side
+      const idToken = await adminUser.getIdToken();
+
+      // 2. Hapus akun dari Firebase Authentication via API route (Admin SDK)
+      const res = await fetch(`/api/admin/users/${userId}`, {
+        method: "DELETE",
+        headers: {
+          Authorization: `Bearer ${idToken}`,
+        },
+      });
+
+      if (!res.ok) {
+        const body = (await res.json()) as { error?: string };
+        throw new Error(body.error ?? "Gagal menghapus akun.");
+      }
+
+      // 3. Hapus dokumen dari Firestore
       await deleteDocument(this.collection, userId);
     } catch (error) {
       throw handleError(error);
