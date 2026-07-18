@@ -259,15 +259,24 @@ Memisahkan preferensi UI admin panel (bahasa dan dark mode) dari preferensi clie
 
 ---
 
-## 🔲 Fase 21 — Admin: Tambah User Baru
+## ✅ Fase 21 — Admin: Tambah User Baru
 
 Menambahkan kemampuan admin untuk membuat user baru langsung dari panel admin.
 
-- [ ] `src/services/adminService.ts` — tambah fungsi `createUser` (email, password, displayName, role) via Firebase Auth REST API atau Admin SDK callable
-- [ ] `src/app/(admin)/admin/users/page.tsx` — tambah tombol "Tambah User" dan modal form (email, password, display name, role)
-- [ ] `src/components/admin/CreateUserModal.tsx` — komponen modal form tambah user baru
-- [ ] `src/constants/i18n.ts` — tambah key terjemahan untuk form tambah user (id + en)
-- [ ] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+- [x] `src/services/adminService.ts` — tambah fungsi `createUser` (email, password, displayName, role) via Firebase Auth REST API; jika email sudah ada, lookup UID via `accounts:lookup` dengan idToken admin lalu upsert profil Firestore
+- [x] `src/app/(admin)/admin/users/page.tsx` — tombol "Tambah User", handler `handleCreateUser`, reload list setelah create
+- [x] `src/components/admin/CreateUserModal.tsx` — modal form dengan React Hook Form + Zod, field displayName/email/password/role
+- [x] `src/constants/i18n.ts` — key terjemahan form tambah user (id + en)
+- [x] `src/providers/AuthProvider.tsx` — fix: clear stale user dari localStorage jika getById gagal/null
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+> **Catatan:** Firestore rules harus mengizinkan admin melakukan list query. Paste rules berikut di Firebase Console → Firestore → Rules:
+> ```
+> match /users/{userId} {
+>   allow read, write: if request.auth != null && request.auth.uid == userId;
+>   allow read, create, update, delete: if isAdmin();
+> }
+> ```
 
 ---
 
@@ -361,7 +370,7 @@ Script standalone interaktif untuk mempermudah developer baru setup project dari
 | Fase 18 — Admin Panel (opsional) | ✅ Selesai | AdminGuard, Users Management, Theme Editor, ThemeProvider update |
 | Fase 19 — Admin Panel Web Terpisah | ✅ Selesai | Login khusus admin, sidebar navigasi, layout desktop, tabel users |
 | Fase 20 — Admin Panel Preferensi Independen | ✅ Selesai | adminUiStore, AdminThemeProvider, toggle bahasa & dark mode di sidebar |
-| Fase 21 — Admin: Tambah User Baru | 🔲 Rencana | Form modal tambah user, createUser service |
+| Fase 21 — Admin: Tambah User Baru | ✅ Selesai | createUser via REST API, CreateUserModal, AuthProvider fix |
 | Fase 22 — Admin: Settings Menu + General Page | 🔲 Rencana | Submenu Settings (Theme + General), app name + favicon |
 | Fase 23 — Admin: Menu Management | 🔲 Rencana | Toggle visible & urutan menu bottom nav dari Firestore |
 | Fase 24 — Admin: Group Management | 🔲 Rencana | CRUD group, assign user ke group, akses menu per group |

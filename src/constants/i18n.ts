@@ -118,6 +118,25 @@ export const translations = {
     "admin.theme.saveSuccess": "Tema berhasil disimpan",
     "admin.theme.saveFail": "Gagal menyimpan tema",
     "admin.theme.loadFail": "Gagal memuat konfigurasi tema",
+
+    // Admin — Tambah User
+    "admin.users.create.title": "Tambah Pengguna Baru",
+    "admin.users.create.subtitle": "Buat akun Firebase Auth dan profil Firestore",
+    "admin.users.create.displayName": "Nama Lengkap",
+    "admin.users.create.displayNamePlaceholder": "Nama pengguna",
+    "admin.users.create.email": "Email",
+    "admin.users.create.emailPlaceholder": "email@contoh.com",
+    "admin.users.create.password": "Password",
+    "admin.users.create.passwordPlaceholder": "Minimal 6 karakter",
+    "admin.users.create.role": "Role",
+    "admin.users.create.roleUser": "User",
+    "admin.users.create.roleAdmin": "Admin",
+    "admin.users.create.cancel": "Batal",
+    "admin.users.create.submit": "Buat Pengguna",
+    "admin.users.create.button": "Tambah Pengguna",
+    "admin.users.create.success": "Pengguna berhasil dibuat",
+    "admin.users.create.fail": "Gagal membuat pengguna",
+    "admin.users.create.failEmailExists": "Email sudah terdaftar",
   },
 
   en: {
@@ -234,6 +253,25 @@ export const translations = {
     "admin.theme.saveSuccess": "Theme saved successfully",
     "admin.theme.saveFail": "Failed to save theme",
     "admin.theme.loadFail": "Failed to load theme configuration",
+
+    // Admin — Create User
+    "admin.users.create.title": "Add New User",
+    "admin.users.create.subtitle": "Create a Firebase Auth account and Firestore profile",
+    "admin.users.create.displayName": "Full Name",
+    "admin.users.create.displayNamePlaceholder": "User's name",
+    "admin.users.create.email": "Email",
+    "admin.users.create.emailPlaceholder": "email@example.com",
+    "admin.users.create.password": "Password",
+    "admin.users.create.passwordPlaceholder": "At least 6 characters",
+    "admin.users.create.role": "Role",
+    "admin.users.create.roleUser": "User",
+    "admin.users.create.roleAdmin": "Admin",
+    "admin.users.create.cancel": "Cancel",
+    "admin.users.create.submit": "Create User",
+    "admin.users.create.button": "Add User",
+    "admin.users.create.success": "User created successfully",
+    "admin.users.create.fail": "Failed to create user",
+    "admin.users.create.failEmailExists": "Email already registered",
   },
 } as const;
 

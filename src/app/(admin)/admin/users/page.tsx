@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/Badge";
 import { Spinner } from "@/components/ui/Spinner";
 import { Avatar } from "@/components/ui/Avatar";
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { CreateUserModal, CreateUserFormData } from "@/components/admin/CreateUserModal";
 
 export default function AdminUsersPage() {
   const { user: currentUser } = useAuthStore();
@@ -21,13 +22,16 @@ export default function AdminUsersPage() {
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-  /** User yang sedang menunggu konfirmasi hapus. */
   const [deleteTarget, setDeleteTarget] = useState<User | null>(null);
+
+  /** State untuk modal tambah user */
+  const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [creating, setCreating] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
 
-    const load = async () => {
+    const fetchUsers = async () => {
       try {
         const data = await adminService.getAllUsers();
         if (!cancelled) {
@@ -42,7 +46,7 @@ export default function AdminUsersPage() {
       }
     };
 
-    load();
+    fetchUsers();
 
     return () => {
       cancelled = true;
@@ -72,7 +76,6 @@ export default function AdminUsersPage() {
     }
   };
 
-  /** Klik "Hapus" → validasi guard, lalu tampilkan modal konfirmasi. */
   const handleDeleteRequest = (targetUser: User) => {
     if (targetUser.id === currentUser?.id) {
       error(t("admin.users.deleteSelf"));
@@ -90,7 +93,6 @@ export default function AdminUsersPage() {
     setDeleteTarget(targetUser);
   };
 
-  /** Konfirmasi modal → eksekusi hapus. */
   const handleDeleteConfirm = async () => {
     if (!deleteTarget) return;
 
@@ -109,18 +111,69 @@ export default function AdminUsersPage() {
     }
   };
 
+  /** Handle submit form tambah user */
+  const handleCreateUser = async (data: CreateUserFormData) => {
+    try {
+      setCreating(true);
+      const newUser = await adminService.createUser(data);
+      // Reload list dari Firestore agar data lengkap (createdAt dll)
+      const updated = await adminService.getAllUsers();
+      setUsers(updated);
+      setCreateModalOpen(false);
+      success(t("admin.users.create.success"));
+      // Jika user baru belum ada di list (Firestore belum konsisten), tambahkan manual
+      if (!updated.find((u) => u.id === newUser.id)) {
+        setUsers((prev) => [newUser, ...prev]);
+      }
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : "";
+      if (msg.includes("EMAIL_EXISTS")) {
+        error(t("admin.users.create.failEmailExists"));
+      } else {
+        error(t("admin.users.create.fail"));
+      }
+    } finally {
+      setCreating(false);
+    }
+  };
+
   const adminCount = users.filter((u) => u.role === "admin").length;
 
   return (
     <div>
       {/* Page header */}
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-          {t("admin.users.title")}
-        </h1>
-        <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
-          {t("admin.users.subtitle")}
-        </p>
+      <div className="mb-8 flex items-start justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+            {t("admin.users.title")}
+          </h1>
+          <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+            {t("admin.users.subtitle")}
+          </p>
+        </div>
+
+        <Button
+          variant="primary"
+          size="sm"
+          onClick={() => setCreateModalOpen(true)}
+          aria-label={t("admin.users.create.button")}
+        >
+          <svg
+            className="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2}
+            aria-hidden="true"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M12 4.5v15m7.5-7.5h-15"
+            />
+          </svg>
+          {t("admin.users.create.button")}
+        </Button>
       </div>
 
       {/* Table card */}
@@ -144,19 +197,19 @@ export default function AdminUsersPage() {
                     scope="col"
                     className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400"
                   >
-                    Pengguna
+                    {t("admin.users.create.displayName")}
                   </th>
                   <th
                     scope="col"
                     className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400"
                   >
-                    Email
+                    {t("admin.users.create.email")}
                   </th>
                   <th
                     scope="col"
                     className="px-6 py-3 text-left text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400"
                   >
-                    Role
+                    {t("admin.users.create.role")}
                   </th>
                   <th
                     scope="col"
@@ -253,6 +306,14 @@ export default function AdminUsersPage() {
           Total {users.length} pengguna &middot; {adminCount} admin
         </p>
       )}
+
+      {/* Modal tambah user */}
+      <CreateUserModal
+        open={createModalOpen}
+        loading={creating}
+        onSubmit={handleCreateUser}
+        onCancel={() => setCreateModalOpen(false)}
+      />
 
       {/* Confirm delete modal */}
       <ConfirmModal
