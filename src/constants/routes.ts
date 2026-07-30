@@ -14,6 +14,9 @@ export const ROUTES = {
   ADMIN_LOGIN: "/admin/login",
   ADMIN_USERS: "/admin/users",
 
+  // Admin — Menu management
+  ADMIN_MENUS: "/admin/menus",
+
   // Admin — Settings submenu
   ADMIN_SETTINGS_THEME: "/admin/settings/theme",
   ADMIN_SETTINGS_GENERAL: "/admin/settings/general",

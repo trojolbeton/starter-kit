@@ -153,6 +153,22 @@ export const translations = {
     "admin.theme.fontColorHint": "Warna teks utama di seluruh aplikasi",
     "admin.theme.fontColorReset": "Reset Font",
 
+    // Admin — Menu Management
+    "admin.sidebar.menus": "Menu",
+    "admin.menus.title": "Manajemen Menu",
+    "admin.menus.subtitle": "Atur menu yang tampil di bottom navigation aplikasi",
+    "admin.menus.columnMenu": "Menu",
+    "admin.menus.columnRoute": "Route",
+    "admin.menus.columnOrder": "Urutan",
+    "admin.menus.columnVisible": "Tampil",
+    "admin.menus.save": "Simpan",
+    "admin.menus.saving": "Menyimpan...",
+    "admin.menus.unsaved": "Perubahan belum disimpan",
+    "admin.menus.saveSuccess": "Konfigurasi menu berhasil disimpan",
+    "admin.menus.saveFail": "Gagal menyimpan konfigurasi menu",
+    "admin.menus.loadFail": "Gagal memuat konfigurasi menu",
+    "admin.menus.empty": "Belum ada data menu",
+
     // Admin — Tambah User
     "admin.users.create.title": "Tambah Pengguna Baru",
     "admin.users.create.subtitle": "Buat akun Firebase Auth dan profil Firestore",
@@ -321,6 +337,22 @@ export const translations = {
     "admin.theme.fontColorLabel": "Font Color",
     "admin.theme.fontColorHint": "Main text color across the entire app",
     "admin.theme.fontColorReset": "Reset Font",
+
+    // Admin — Menu Management
+    "admin.sidebar.menus": "Menus",
+    "admin.menus.title": "Menu Management",
+    "admin.menus.subtitle": "Configure which menus appear in the app's bottom navigation",
+    "admin.menus.columnMenu": "Menu",
+    "admin.menus.columnRoute": "Route",
+    "admin.menus.columnOrder": "Order",
+    "admin.menus.columnVisible": "Visible",
+    "admin.menus.save": "Save",
+    "admin.menus.saving": "Saving...",
+    "admin.menus.unsaved": "Changes not saved",
+    "admin.menus.saveSuccess": "Menu configuration saved successfully",
+    "admin.menus.saveFail": "Failed to save menu configuration",
+    "admin.menus.loadFail": "Failed to load menu configuration",
+    "admin.menus.empty": "No menu data found",
 
     // Admin — Create User
     "admin.users.create.title": "Add New User",

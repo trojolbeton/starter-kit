@@ -1,0 +1,146 @@
+import {
+  getDocument,
+  setDocument,
+  getCollection,
+  updateDocument,
+} from "@/firebase/firestore";
+import { MenuConfig } from "@/types/menu";
+import { handleError } from "@/utils/handleError";
+import { ROUTES } from "@/constants/routes";
+
+const SETTINGS_COLLECTION = "settings";
+const MENUS_DOC = "menus";
+const ITEMS_COLLECTION = "items";
+
+/** Path sub-collection: settings/menus/items */
+const itemsPath = `${SETTINGS_COLLECTION}/${MENUS_DOC}/${ITEMS_COLLECTION}`;
+
+/**
+ * Data default menu jika collection masih kosong.
+ * Urutan dan visibilitas mengikuti konfigurasi awal bottom navigation.
+ */
+const DEFAULT_MENUS: Omit<MenuConfig, "id">[] = [
+  {
+    route: ROUTES.HOME,
+    labelId: "Beranda",
+    labelEn: "Home",
+    icon: "home",
+    visible: true,
+    order: 1,
+  },
+  {
+    route: ROUTES.NOTIFICATION,
+    labelId: "Notifikasi",
+    labelEn: "Notifications",
+    icon: "notification",
+    visible: true,
+    order: 2,
+  },
+  {
+    route: ROUTES.PROFILE,
+    labelId: "Profil",
+    labelEn: "Profile",
+    icon: "profile",
+    visible: true,
+    order: 3,
+  },
+  {
+    route: ROUTES.SETTINGS,
+    labelId: "Pengaturan",
+    labelEn: "Settings",
+    icon: "settings",
+    visible: true,
+    order: 4,
+  },
+];
+
+/** ID tetap untuk setiap menu agar mudah di-update */
+const MENU_IDS: Record<string, string> = {
+  [ROUTES.HOME]: "dashboard",
+  [ROUTES.NOTIFICATION]: "notification",
+  [ROUTES.PROFILE]: "profile",
+  [ROUTES.SETTINGS]: "settings",
+};
+
+class MenuService {
+  /**
+   * Ambil semua konfigurasi menu dari Firestore.
+   * Jika collection kosong, seed data default terlebih dahulu.
+   */
+  async getMenus(): Promise<MenuConfig[]> {
+    try {
+      const items = await getCollection<MenuConfig>(itemsPath);
+
+      if (items.length === 0) {
+        await this.seedDefaults();
+        return await getCollection<MenuConfig>(itemsPath);
+      }
+
+      return items.sort((a, b) => a.order - b.order);
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+
+  /**
+   * Ambil satu menu berdasarkan ID.
+   */
+  async getMenu(id: string): Promise<MenuConfig | null> {
+    try {
+      return await getDocument<MenuConfig>(itemsPath, id);
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+
+  /**
+   * Update visibilitas dan urutan sebuah menu.
+   */
+  async updateMenu(
+    id: string,
+    data: Pick<MenuConfig, "visible" | "order">
+  ): Promise<void> {
+    try {
+      await updateDocument<MenuConfig>(itemsPath, id, data);
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+
+  /**
+   * Simpan semua perubahan menu sekaligus (batch update).
+   * Dipanggil saat admin klik "Simpan" di halaman menu management.
+   */
+  async saveMenus(menus: MenuConfig[]): Promise<void> {
+    try {
+      await Promise.all(
+        menus.map((menu) =>
+          updateDocument<MenuConfig>(itemsPath, menu.id, {
+            visible: menu.visible,
+            order: menu.order,
+          })
+        )
+      );
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+
+  /**
+   * Seed data default ke Firestore jika collection masih kosong.
+   */
+  private async seedDefaults(): Promise<void> {
+    try {
+      await Promise.all(
+        DEFAULT_MENUS.map((menu) => {
+          const id = MENU_IDS[menu.route] ?? menu.route.replace("/", "");
+          return setDocument<Omit<MenuConfig, "id">>(itemsPath, id, menu);
+        })
+      );
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+}
+
+export const menuService = new MenuService();

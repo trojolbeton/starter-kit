@@ -84,6 +84,14 @@ function ChevronDownIcon({ open }: { open: boolean }) {
 
 const SETTINGS_SUBROUTES = [ROUTES.ADMIN_SETTINGS_THEME, ROUTES.ADMIN_SETTINGS_GENERAL];
 
+function MenusIcon() {
+  return (
+    <svg className="h-5 w-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+      <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h7" />
+    </svg>
+  );
+}
+
 export function AdminSidebar() {
   const pathname = usePathname();
   const router = useRouter();
@@ -169,6 +177,25 @@ export function AdminSidebar() {
             >
               <UsersIcon />
               {!collapsed && t("admin.sidebar.users")}
+            </Link>
+          </li>
+
+          {/* Menus */}
+          <li>
+            <Link
+              href={ROUTES.ADMIN_MENUS}
+              className={[
+                "flex items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
+                collapsed ? "justify-center" : "gap-3",
+                pathname === ROUTES.ADMIN_MENUS
+                  ? "bg-primary-50 text-primary-700 dark:bg-primary-900/20 dark:text-primary-400"
+                  : "text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100",
+              ].join(" ")}
+              aria-current={pathname === ROUTES.ADMIN_MENUS ? "page" : undefined}
+              title={collapsed ? t("admin.sidebar.menus") : undefined}
+            >
+              <MenusIcon />
+              {!collapsed && t("admin.sidebar.menus")}
             </Link>
           </li>
 

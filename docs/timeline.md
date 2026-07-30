@@ -311,21 +311,21 @@ Menambahkan pilihan warna font di halaman Theme agar admin dapat mengubah warna 
 
 ---
 
-## 🔲 Fase 24 — Admin: Menu Management
+## ✅ Fase 24 — Admin: Menu Management
 
 Menambahkan halaman menu management di admin panel agar admin dapat mengatur menu mana yang tampil di bottom navigation client app beserta urutannya, tanpa mengubah kode.
 
-Pendekatan: data menu disimpan di Firestore collection `settings/menus`. Route tetap hardcoded di kode, admin hanya mengontrol visibilitas dan urutan.
+Pendekatan: data menu disimpan di Firestore sub-collection `settings/menus/items`. Route tetap hardcoded di kode, admin hanya mengontrol visibilitas dan urutan.
 
-- [ ] `src/types/menu.ts` — type `MenuConfig` (route, label, icon, visible, order)
-- [ ] `src/services/menuService.ts` — baca/tulis konfigurasi menu ke Firestore `settings/menus`, seed data default jika collection kosong
-- [ ] `src/app/(admin)/admin/menus/page.tsx` — halaman menu management: tabel daftar menu, toggle visible, input order, save
-- [ ] `src/constants/routes.ts` — tambah `ADMIN_MENUS` route
-- [ ] `src/components/admin/AdminSidebar.tsx` — tambah menu "Menus" di sidebar admin
-- [ ] `src/hooks/useMenuConfig.ts` — hook di client app untuk baca konfigurasi menu dari Firestore
-- [ ] `src/components/layout/BottomNavigation.tsx` — update: render menu berdasarkan data dari `useMenuConfig`, sorted by order, filtered by visible
-- [ ] `src/constants/i18n.ts` — tambah key terjemahan untuk halaman menu management (id + en)
-- [ ] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+- [x] `src/types/menu.ts` — type `MenuConfig` (route, labelId, labelEn, icon, visible, order)
+- [x] `src/services/menuService.ts` — baca/tulis konfigurasi menu ke Firestore `settings/menus/items`, seed data default jika collection kosong
+- [x] `src/app/(admin)/admin/menus/page.tsx` — halaman menu management: tabel daftar menu, toggle visible, input order, save
+- [x] `src/constants/routes.ts` — tambah `ADMIN_MENUS` route
+- [x] `src/components/admin/AdminSidebar.tsx` — tambah menu "Menus" di sidebar admin
+- [x] `src/hooks/useMenuConfig.ts` — hook di client app untuk baca konfigurasi menu dari Firestore, fallback ke default jika gagal
+- [x] `src/components/layout/BottomNavigation.tsx` — update: render menu berdasarkan data dari `useMenuConfig`, sorted by order, filtered by visible
+- [x] `src/constants/i18n.ts` — tambah 14 key terjemahan untuk halaman menu management (id + en)
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
 
 ---
 
@@ -389,8 +389,8 @@ Script standalone interaktif untuk mempermudah developer baru setup project dari
 | Fase 21 — Admin: Tambah User Baru | ✅ Selesai | createUser via REST API, CreateUserModal, AuthProvider fix |
 | Fase 22 — Admin: Settings Menu + General Page | ✅ Selesai | Submenu Settings accordion (Theme + General), generalService, ThemeProvider update |
 | Fase 23 — Admin: Kustomisasi Warna Font | ✅ Selesai | fontColor picker, CSS variable --color-font, ThemeProvider update |
-| Fase 24 — Admin: Menu Management | 🔲 Rencana | Toggle visible & urutan menu bottom nav dari Firestore |
+| Fase 24 — Admin: Menu Management | ✅ Selesai | menuService, useMenuConfig, halaman admin/menus, BottomNavigation update |
 | Fase 25 — Admin: Group Management | 🔲 Rencana | CRUD group, assign user ke group, akses menu per group |
 | Fase 26 — Installer Script & README | 🔲 Rencana | Script standalone clone repo + setup .env.local, README instalasi |
 
-**Progress: 23 / 26 Fase selesai**
+**Progress: 24 / 26 Fase selesai**
