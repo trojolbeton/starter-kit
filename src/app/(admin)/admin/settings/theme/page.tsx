@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { themeService, DEFAULT_PRIMARY_COLOR, DEFAULT_FONT_COLOR } from "@/services/themeService";
 import { useAuthStore } from "@/store/authStore";
+import { useThemeStore } from "@/store/themeStore";
 import { useToast } from "@/hooks/useToast";
 import { useAdminTranslation } from "@/hooks/useAdminTranslation";
 import { generateShades, applyThemeShades, applyFontColor } from "@/utils/colorShades";
@@ -11,6 +12,7 @@ import { Spinner } from "@/components/ui/Spinner";
 
 export default function AdminSettingsThemePage() {
   const { user } = useAuthStore();
+  const { setThemeColors } = useThemeStore();
   const { success, error } = useToast();
   const { t } = useAdminTranslation();
 
@@ -68,10 +70,10 @@ export default function AdminSettingsThemePage() {
 
     try {
       setSaving(true);
-      const shades = generateShades(previewColor);
       await themeService.saveTheme(previewColor, user.id, previewFontColor);
-      applyThemeShades(shades);
-      applyFontColor(previewFontColor);
+      // Update themeStore agar warna ter-cache ke localStorage —
+      // setThemeColors juga apply CSS variables, tidak perlu applyThemeShades/applyFontColor manual
+      setThemeColors(previewColor, previewFontColor);
       setColor(previewColor);
       setFontColor(previewFontColor);
       success(t("admin.theme.saveSuccess"));

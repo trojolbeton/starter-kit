@@ -17,7 +17,37 @@ export const DEFAULT_FONT_COLOR = "#111827";
 
 class ThemeService {
   /**
-   * Ambil konfigurasi tema dari Firestore.
+   * Ambil konfigurasi tema dari Firestore via REST API (tanpa Firebase Auth).
+   * Digunakan saat pertama kali app dibuka sebelum user login,
+   * karena Firestore SDK rules mungkin memerlukan auth.
+   *
+   * Mengembalikan null jika dokumen belum ada atau fetch gagal.
+   */
+  async getThemePublic(): Promise<Pick<ThemeConfig, "primaryColor" | "fontColor"> | null> {
+    try {
+      const projectId = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID;
+      if (!projectId) return null;
+
+      const url = `https://firestore.googleapis.com/v1/projects/${projectId}/databases/(default)/documents/${COLLECTION}/${DOC_ID}`;
+      const res = await fetch(url);
+      if (!res.ok) return null;
+
+      const data = await res.json();
+      const fields = data?.fields;
+      if (!fields) return null;
+
+      return {
+        primaryColor: fields.primaryColor?.stringValue ?? undefined,
+        fontColor: fields.fontColor?.stringValue ?? undefined,
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Ambil konfigurasi tema dari Firestore (memerlukan auth).
+   * Digunakan untuk sync di background setelah user login.
    * Mengembalikan null jika belum ada dokumen.
    */
   async getTheme(): Promise<ThemeConfig | null> {

@@ -364,6 +364,40 @@ Root cause: sebelumnya menu di-fetch dari Firestore setiap kali komponen mount, 
 
 ---
 
+## ✅ Fase 24d — Theme Flash Fix (Zustand Persist + Theme Gate)
+
+Memperbaiki masalah warna tema aplikasi kembali ke warna default saat website pertama kali dibuka.
+
+Root cause (iterasi debugging):
+1. `ThemeProvider` fetch Firestore secara async — ada gap sebelum CSS variables diinjeksi
+2. `onRehydrateStorage` Zustand berjalan async — React sudah render sebelum callback selesai, flash tetap terjadi
+3. `useState` lazy initializer berjalan di SSR (server) — `window` tidak tersedia, pengecekan localStorage tidak efektif
+4. Firestore rules tidak mengizinkan public read — fetch tema gagal 403 saat user belum login
+
+Solusi final (multi-layer):
+
+- [x] `src/store/themeStore.ts` — Zustand store baru dengan persist middleware ke localStorage; `setThemeColors()` apply CSS variables sekaligus cache ke store
+- [x] `src/app/layout.tsx` — tambah inline `<script>` di `<head>` yang membaca localStorage secara synchronous sebelum paint pertama, apply CSS variables langsung — menghilangkan flash untuk kunjungan berikutnya / refresh
+- [x] `src/providers/ThemeProvider.tsx` — **theme gate**: cek localStorage di `useEffect` (client-only, bukan SSR); jika kosong tahan render (`return null`), fetch tema dulu baru tampilkan UI; jika ada → render langsung, sync Firestore di background
+- [x] `src/services/themeService.ts` — tambah `getThemePublic()` via Firestore REST API (tanpa Firebase Auth) untuk fetch tema saat kunjungan pertama sebelum user login, bypass Firestore SDK rules
+- [x] `src/app/(admin)/admin/settings/theme/page.tsx` — setelah admin save tema, panggil `setThemeColors()` untuk update store + cache ke localStorage
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+> **Flow:**
+> - Kunjungan pertama: localStorage kosong → UI ditahan → `getThemePublic()` via REST API (no auth) → apply warna + cache ke localStorage → render UI dengan warna benar
+> - Refresh / kunjungan berikutnya: inline script apply CSS dari localStorage sebelum paint → render langsung → sync Firestore di background
+> - Admin ubah warna: save Firestore + `setThemeColors()` → update cache localStorage → berlaku langsung
+
+> **Catatan:** Firestore rules harus mengizinkan public read untuk `settings` collection agar `getThemePublic()` berhasil. Paste rules berikut di Firebase Console → Firestore → Rules:
+> ```
+> match /settings/{document=**} {
+>   allow read: if true;
+>   allow write: if isAdmin();
+> }
+> ```
+
+---
+
 ## 🔲 Fase 25 — Admin: Group Management
 
 Menambahkan sistem group untuk mengontrol akses menu per user. Admin bebas membuat group dengan nama apapun, setiap group memiliki daftar menu yang diizinkan. User bisa masuk ke beberapa group sekaligus.
@@ -427,7 +461,8 @@ Script standalone interaktif untuk mempermudah developer baru setup project dari
 | Fase 24 — Admin: Menu Management | ✅ Selesai | menuService, useMenuConfig, halaman admin/menus, BottomNavigation update |
 | Fase 24b — Menu: Quick Menu, Route Guard & Default | ✅ Selesai | Quick menu dashboard, route guard, isDefault flag |
 | Fase 24c — Menu Flash Fix (Zustand Persist) | ✅ Selesai | menuStore + persist, skeleton BottomNavigation, tidak ada flash saat login/refresh |
+| Fase 24d — Theme Flash Fix (Zustand Persist + Theme Gate) | ✅ Selesai | themeStore + persist, inline script head, theme gate, getThemePublic REST API |
 | Fase 25 — Admin: Group Management | 🔲 Rencana | CRUD group, assign user ke group, akses menu per group |
 | Fase 26 — Installer Script & README | 🔲 Rencana | Script standalone clone repo + setup .env.local, README instalasi |
 
-**Progress: 26 / 28 Fase selesai**
+**Progress: 27 / 29 Fase selesai**
