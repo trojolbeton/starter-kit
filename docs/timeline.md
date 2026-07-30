@@ -329,6 +329,41 @@ Pendekatan: data menu disimpan di Firestore sub-collection `settings/menus/items
 
 ---
 
+## ✅ Fase 24b — Menu Management: Quick Menu, Route Guard & Default Menu
+
+Melengkapi fitur Menu Management dari Fase 24 dengan tiga hal yang belum diimplementasi:
+
+1. **Quick Menu di Dashboard** — section shortcut di halaman beranda sekarang hardcoded. Harus mengikuti konfigurasi menu yang sama dari Firestore (visible + order), konsisten dengan BottomNavigation.
+2. **Route Guard per Menu** — jika menu dinonaktifkan admin, user yang mengakses route tersebut secara langsung (via URL) akan di-redirect ke `/dashboard`.
+3. **Default Menu** — tambah field `isDefault: boolean` ke `MenuConfig`. Menu dengan `isDefault: true` tidak bisa dinonaktifkan dari admin panel (toggle disabled + tooltip). Admin bisa ubah urutan tapi tidak bisa menyembunyikan menu default.
+
+- [x] `src/types/menu.ts` — tambah field `isDefault?: boolean` ke `MenuConfig`
+- [x] `src/services/menuService.ts` — update seed data: tandai menu `profile`, `notification`, `settings` sebagai `isDefault: true`
+- [x] `src/app/(dashboard)/dashboard/page.tsx` — quick menu render dari `useMenuConfig` (skip menu home karena itu halaman saat ini), sorted by order, filtered by visible
+- [x] `src/app/(dashboard)/layout.tsx` — tambah route guard: cek menu config, jika route aktif tapi visible false → redirect ke dashboard
+- [x] `src/app/(admin)/admin/menus/page.tsx` — toggle visible disabled + visual indicator untuk menu isDefault
+- [x] `src/constants/i18n.ts` — tambah key untuk tooltip "menu default tidak bisa dinonaktifkan" (id + en)
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+---
+
+## ✅ Fase 24c — Menu Flash Fix (Zustand Persist)
+
+Memperbaiki masalah menu bottom navigation kosong/ngedip saat pertama kali login atau hard refresh.
+
+Root cause: sebelumnya menu di-fetch dari Firestore setiap kali komponen mount, sehingga ada gap antara mount dan data tersedia. Solusi: pindah ke Zustand store dengan persist middleware sehingga data menu di-restore dari localStorage secara synchronous saat app load.
+
+- [x] `src/store/menuStore.ts` — Zustand store baru dengan persist middleware ke localStorage + flag `_hasHydrated` untuk deteksi hydration gap
+- [x] `src/providers/AuthProvider.tsx` — fetch menu dari Firestore saat login (jika belum ada di store), simpan via `setMenus()`; clear menu saat logout
+- [x] `src/providers/MenuConfigProvider.tsx` — baca dari `menuStore` langsung; `loading = !_hasHydrated` (hanya true selama hydration gap, bukan selama fetch Firestore)
+- [x] `src/hooks/useMenuConfig.ts` — disederhanakan: hanya baca dari `menuStore`, tidak ada Firestore fetch; export helper `invalidateMenuCache()`
+- [x] `src/components/layout/BottomNavigation.tsx` — render skeleton animated (4 item placeholder) saat hydration belum selesai atau menu belum tersedia, lalu tampil menu aktual
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+> **Flow:** Login → fetch Firestore → simpan ke store (persist ke localStorage). Refresh → Zustand restore dari localStorage (sync, tanpa loading). Logout → clearMenus(). Perubahan menu admin → user harus re-login.
+
+---
+
 ## 🔲 Fase 25 — Admin: Group Management
 
 Menambahkan sistem group untuk mengontrol akses menu per user. Admin bebas membuat group dengan nama apapun, setiap group memiliki daftar menu yang diizinkan. User bisa masuk ke beberapa group sekaligus.
@@ -390,7 +425,9 @@ Script standalone interaktif untuk mempermudah developer baru setup project dari
 | Fase 22 — Admin: Settings Menu + General Page | ✅ Selesai | Submenu Settings accordion (Theme + General), generalService, ThemeProvider update |
 | Fase 23 — Admin: Kustomisasi Warna Font | ✅ Selesai | fontColor picker, CSS variable --color-font, ThemeProvider update |
 | Fase 24 — Admin: Menu Management | ✅ Selesai | menuService, useMenuConfig, halaman admin/menus, BottomNavigation update |
+| Fase 24b — Menu: Quick Menu, Route Guard & Default | ✅ Selesai | Quick menu dashboard, route guard, isDefault flag |
+| Fase 24c — Menu Flash Fix (Zustand Persist) | ✅ Selesai | menuStore + persist, skeleton BottomNavigation, tidak ada flash saat login/refresh |
 | Fase 25 — Admin: Group Management | 🔲 Rencana | CRUD group, assign user ke group, akses menu per group |
 | Fase 26 — Installer Script & README | 🔲 Rencana | Script standalone clone repo + setup .env.local, README instalasi |
 
-**Progress: 24 / 26 Fase selesai**
+**Progress: 26 / 28 Fase selesai**

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { menuService } from "@/services/menuService";
+import { invalidateMenuCache } from "@/hooks/useMenuConfig";
 import { MenuConfig } from "@/types/menu";
 import { useAdminTranslation } from "@/hooks/useAdminTranslation";
 import { useToast } from "@/hooks/useToast";
@@ -33,7 +34,11 @@ export default function MenusPage() {
 
   const handleVisibleToggle = (id: string) => {
     setMenus((prev) =>
-      prev.map((m) => (m.id === id ? { ...m, visible: !m.visible } : m))
+      prev.map((m) => {
+        // Menu default tidak bisa dinonaktifkan
+        if (m.id === id && m.isDefault) return m;
+        return m.id === id ? { ...m, visible: !m.visible } : m;
+      })
     );
     setIsDirty(true);
   };
@@ -51,6 +56,8 @@ export default function MenusPage() {
     setSaving(true);
     try {
       await menuService.saveMenus(menus);
+      // Invalidasi cache agar client app fetch ulang konfigurasi terbaru
+      invalidateMenuCache();
       setIsDirty(false);
       success(t("admin.menus.saveSuccess"));
     } catch {
@@ -131,9 +138,19 @@ export default function MenusPage() {
                     <div className="flex items-center gap-3">
                       <MenuIconDisplay icon={menu.icon} />
                       <div>
-                        <p className="font-medium text-gray-900 dark:text-white">
-                          {menu.labelId}
-                        </p>
+                        <div className="flex items-center gap-2">
+                          <p className="font-medium text-gray-900 dark:text-white">
+                            {menu.labelId}
+                          </p>
+                          {menu.isDefault && (
+                            <span
+                              className="rounded-full bg-blue-100 px-2 py-0.5 text-[10px] font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-300"
+                              title={t("admin.menus.defaultTooltip")}
+                            >
+                              {t("admin.menus.defaultBadge")}
+                            </span>
+                          )}
+                        </div>
                         <p className="text-xs text-gray-400 dark:text-gray-500">
                           {menu.labelEn}
                         </p>

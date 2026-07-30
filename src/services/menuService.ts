@@ -27,6 +27,7 @@ const DEFAULT_MENUS: Omit<MenuConfig, "id">[] = [
     icon: "home",
     visible: true,
     order: 1,
+    isDefault: false,
   },
   {
     route: ROUTES.NOTIFICATION,
@@ -35,6 +36,7 @@ const DEFAULT_MENUS: Omit<MenuConfig, "id">[] = [
     icon: "notification",
     visible: true,
     order: 2,
+    isDefault: true,
   },
   {
     route: ROUTES.PROFILE,
@@ -43,6 +45,7 @@ const DEFAULT_MENUS: Omit<MenuConfig, "id">[] = [
     icon: "profile",
     visible: true,
     order: 3,
+    isDefault: true,
   },
   {
     route: ROUTES.SETTINGS,
@@ -51,6 +54,7 @@ const DEFAULT_MENUS: Omit<MenuConfig, "id">[] = [
     icon: "settings",
     visible: true,
     order: 4,
+    isDefault: true,
   },
 ];
 

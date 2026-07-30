@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/utils/cn";
-import { ROUTES } from "@/constants/routes";
-import { useMenuConfig } from "@/hooks/useMenuConfig";
+import { useMenuConfigContext } from "@/providers/MenuConfigProvider";
 import { useTranslation } from "@/hooks/useTranslation";
 import { MenuConfig } from "@/types/menu";
 
@@ -58,27 +57,18 @@ function renderIcon(icon: MenuConfig["icon"]) {
   }
 }
 
-// ─── Default items (fallback jika Firestore belum tersedia) ─────────────────
-
-const DEFAULT_ITEMS: MenuConfig[] = [
-  { id: "dashboard", route: ROUTES.HOME, labelId: "Beranda", labelEn: "Home", icon: "home", visible: true, order: 1 },
-  { id: "notification", route: ROUTES.NOTIFICATION, labelId: "Notifikasi", labelEn: "Notifications", icon: "notification", visible: true, order: 2 },
-  { id: "profile", route: ROUTES.PROFILE, labelId: "Profil", labelEn: "Profile", icon: "profile", visible: true, order: 3 },
-  { id: "settings", route: ROUTES.SETTINGS, labelId: "Pengaturan", labelEn: "Settings", icon: "settings", visible: true, order: 4 },
-];
-
 // ─── Component ───────────────────────────────────────────────────────────────
 
 export const BottomNavigation = () => {
   const pathname = usePathname();
-  const { menus, loading } = useMenuConfig();
+  const { menus, loading } = useMenuConfigContext();
   const { t } = useTranslation();
 
-  // Selama loading, gunakan default items agar nav tidak hilang sebentar
-  const source = loading || !menus ? DEFAULT_ITEMS : menus;
-  const visibleItems = source
-    .filter((m) => m.visible)
-    .sort((a, b) => a.order - b.order);
+  // Saat hydration Zustand belum selesai (loading = true), tampilkan skeleton
+  // agar layout tidak bergerak saat data tiba
+  const visibleItems = !loading && menus
+    ? menus.filter((m) => m.visible).sort((a, b) => a.order - b.order)
+    : null;
 
   // Resolve label berdasarkan bahasa aktif
   const getLabel = (menu: MenuConfig): string => {
@@ -95,6 +85,27 @@ export const BottomNavigation = () => {
         return menu.labelId;
     }
   };
+
+  // Saat menu belum tersedia (hydration atau login pertama), tampilkan skeleton
+  // dengan dimensi yang sama agar layout tidak bergeser saat data tiba
+  if (visibleItems === null) {
+    return (
+      <nav
+        aria-label="Navigasi utama"
+        aria-busy="true"
+        className="fixed bottom-0 left-1/2 z-20 w-full max-w-[430px] -translate-x-1/2 border-t border-gray-100 bg-white dark:border-gray-700 dark:bg-gray-900"
+      >
+        <ul className="flex">
+          {Array.from({ length: 4 }).map((_, i) => (
+            <li key={i} className="flex-1 flex flex-col items-center gap-1 py-2.5">
+              <div className="h-6 w-6 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
+              <div className="h-3 w-10 rounded bg-gray-200 dark:bg-gray-700 animate-pulse" />
+            </li>
+          ))}
+        </ul>
+      </nav>
+    );
+  }
 
   return (
     <nav

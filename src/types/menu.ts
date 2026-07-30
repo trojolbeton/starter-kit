@@ -13,10 +13,15 @@ export interface MenuConfig {
   labelEn: string;
   /** Nama icon — digunakan untuk render icon yang sudah didefinisikan */
   icon: MenuIcon;
-  /** Apakah menu tampil di bottom navigation */
+  /** Apakah menu tampil di bottom navigation dan quick menu */
   visible: boolean;
   /** Urutan tampil (ascending) */
   order: number;
+  /**
+   * Menu default tidak bisa dinonaktifkan oleh admin.
+   * Toggle visible akan di-disable di halaman menu management.
+   */
+  isDefault?: boolean;
 }
 
 /** Nama-nama icon yang tersedia untuk menu */

@@ -168,6 +168,8 @@ export const translations = {
     "admin.menus.saveFail": "Gagal menyimpan konfigurasi menu",
     "admin.menus.loadFail": "Gagal memuat konfigurasi menu",
     "admin.menus.empty": "Belum ada data menu",
+    "admin.menus.defaultBadge": "Default",
+    "admin.menus.defaultTooltip": "Menu default tidak bisa dinonaktifkan",
 
     // Admin — Tambah User
     "admin.users.create.title": "Tambah Pengguna Baru",
@@ -353,6 +355,8 @@ export const translations = {
     "admin.menus.saveFail": "Failed to save menu configuration",
     "admin.menus.loadFail": "Failed to load menu configuration",
     "admin.menus.empty": "No menu data found",
+    "admin.menus.defaultBadge": "Default",
+    "admin.menus.defaultTooltip": "Default menus cannot be hidden",
 
     // Admin — Create User
     "admin.users.create.title": "Add New User",
