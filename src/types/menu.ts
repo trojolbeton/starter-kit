@@ -24,5 +24,28 @@ export interface MenuConfig {
   isDefault?: boolean;
 }
 
-/** Nama-nama icon yang tersedia untuk menu */
-export type MenuIcon = "home" | "notification" | "profile" | "settings";
+/**
+ * Nama-nama icon yang tersedia untuk menu.
+ * Semua icon menggunakan Heroicons outline SVG (inline).
+ */
+export type MenuIcon =
+  | "home"
+  | "notification"
+  | "profile"
+  | "settings"
+  | "chart"
+  | "document"
+  | "calendar"
+  | "users"
+  | "star"
+  | "grid"
+  | "map"
+  | "heart"
+  | "bookmark"
+  | "shield"
+  | "briefcase"
+  | "search"
+  | "chat"
+  | "globe"
+  | "tag"
+  | "clipboard";

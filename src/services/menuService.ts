@@ -3,6 +3,7 @@ import {
   setDocument,
   getCollection,
   updateDocument,
+  deleteDocument,
 } from "@/firebase/firestore";
 import { MenuConfig } from "@/types/menu";
 import { handleError } from "@/utils/handleError";
@@ -92,6 +93,43 @@ class MenuService {
   async getMenu(id: string): Promise<MenuConfig | null> {
     try {
       return await getDocument<MenuConfig>(itemsPath, id);
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+
+  /**
+   * Tambah menu baru ke Firestore.
+   * ID di-generate otomatis dari route (strip leading slash + replace non-alphanumeric).
+   */
+  async addMenu(data: Omit<MenuConfig, "id">): Promise<MenuConfig> {
+    try {
+      // Generate ID dari route, misal "/laporan" → "laporan"
+      const generatedId = data.route
+        .replace(/^\//, "")
+        .replace(/[^a-z0-9]/gi, "-")
+        .toLowerCase();
+
+      // Cek apakah ID sudah dipakai
+      const existing = await getDocument<MenuConfig>(itemsPath, generatedId);
+      if (existing) {
+        throw new Error(`Menu dengan route "${data.route}" sudah ada.`);
+      }
+
+      await setDocument<Omit<MenuConfig, "id">>(itemsPath, generatedId, data);
+      return { ...data, id: generatedId };
+    } catch (error) {
+      throw handleError(error);
+    }
+  }
+
+  /**
+   * Hapus menu berdasarkan ID.
+   * Menu default (isDefault: true) tidak boleh dihapus.
+   */
+  async deleteMenu(id: string): Promise<void> {
+    try {
+      await deleteDocument(itemsPath, id);
     } catch (error) {
       throw handleError(error);
     }

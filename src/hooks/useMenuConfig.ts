@@ -1,5 +1,3 @@
-"use client";
-
 import { useMenuStore } from "@/store/menuStore";
 
 /**
@@ -26,8 +24,15 @@ export function useMenuConfig() {
 
 /**
  * Invalidasi cache menu — dipanggil saat admin menyimpan perubahan menu.
- * User harus logout dan login ulang agar menu terbaru terload dari Firestore.
+ * Langsung update store dengan data terbaru dari Firestore.
  */
-export function invalidateMenuCache() {
-  useMenuStore.getState().clearMenus();
+export async function invalidateMenuCache() {
+  const { menuService } = await import("@/services/menuService");
+  try {
+    const menus = await menuService.getMenus();
+    useMenuStore.getState().setMenus(menus);
+  } catch {
+    // fallback: clear agar AuthProvider fetch ulang saat next visit
+    useMenuStore.getState().clearMenus();
+  }
 }
