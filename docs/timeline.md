@@ -398,6 +398,27 @@ Solusi final (multi-layer):
 
 ---
 
+## ✅ Fase 24e — Menu: Tampilkan di Taskbar (showInTaskbar)
+
+Menambahkan kontrol eksplisit per-menu untuk visibilitas di bottom navigation (taskbar). Sebelumnya, 4 menu dengan urutan terkecil otomatis tampil di taskbar. Sekarang admin memilih sendiri menu mana yang masuk taskbar via toggle baru.
+
+Aturan bisnis yang diterapkan:
+- **Beranda selalu ON** di taskbar dan visible — toggle disabled, tidak bisa diubah siapapun
+- **Menu isDefault** (Notifikasi, Profil, Pengaturan) — visible toggle disabled, tidak bisa dinonaktifkan
+- **Maksimum 4 menu** boleh aktif di taskbar — jika melebihi, tampil toast error dan toggle auto-off
+- **Visible harus ON** sebelum bisa mengaktifkan taskbar — jika visible off, toggle taskbar ditolak dengan toast
+- **Auto-cascade** — jika visible dimatikan, showInTaskbar ikut dimatikan otomatis
+- **Delete disabled** untuk Beranda — tombol hapus disembunyikan
+
+- [x] `src/types/menu.ts` — tambah field `showInTaskbar?: boolean` ke `MenuConfig`
+- [x] `src/services/menuService.ts` — update `DEFAULT_MENUS`: tambah `showInTaskbar: true` untuk 4 menu default; update `saveMenus` untuk persist field `showInTaskbar`; perluasan parameter type `updateMenu`
+- [x] `src/components/layout/BottomNavigation.tsx` — filter diubah dari `m.visible + .slice(0,4)` ke `m.visible && m.showInTaskbar` tanpa batas; tambah guard `visibleItems.length === 0 → return null`
+- [x] `src/app/(admin)/admin/menus/page.tsx` — kolom "Taskbar" baru di tabel; toggle `showInTaskbar` per baris; `handleTaskbarToggle` dengan 3 guard (home lock, visible required, max 4); `handleVisibleToggle` diperbarui (home + isDefault lock, auto-cascade taskbar); visible toggle button `disabled` + tooltip untuk Beranda dan isDefault; delete button disembunyikan untuk Beranda; checkbox `showInTaskbar` di modal Add Menu; import `ROUTES`
+- [x] `src/constants/i18n.ts` — rename `columnVisible` → "Menu", `columnTaskbar` → "Taskbar"; tambah 4 key baru: `taskbarMaxError`, `taskbarHomeFixed`, `visibleHomeFixed`, `taskbarRequiresVisible`; update `bottomNavInfo` (id + en)
+- [x] Build berhasil, 0 TypeScript errors, 0 ESLint errors
+
+---
+
 ## 🔲 Fase 25 — Admin: Group Management
 
 Menambahkan sistem group untuk mengontrol akses menu per user. Admin bebas membuat group dengan nama apapun, setiap group memiliki daftar menu yang diizinkan. User bisa masuk ke beberapa group sekaligus.
@@ -462,7 +483,8 @@ Script standalone interaktif untuk mempermudah developer baru setup project dari
 | Fase 24b — Menu: Quick Menu, Route Guard & Default | ✅ Selesai | Quick menu dashboard, route guard, isDefault flag |
 | Fase 24c — Menu Flash Fix (Zustand Persist) | ✅ Selesai | menuStore + persist, skeleton BottomNavigation, tidak ada flash saat login/refresh |
 | Fase 24d — Theme Flash Fix (Zustand Persist + Theme Gate) | ✅ Selesai | themeStore + persist, inline script head, theme gate, getThemePublic REST API |
+| Fase 24e — Menu: Tampilkan di Taskbar | ✅ Selesai | showInTaskbar field, toggle kolom baru, max 4 guard, home lock, visible cascade |
 | Fase 25 — Admin: Group Management | 🔲 Rencana | CRUD group, assign user ke group, akses menu per group |
 | Fase 26 — Installer Script & README | 🔲 Rencana | Script standalone clone repo + setup .env.local, README instalasi |
 
-**Progress: 27 / 29 Fase selesai**
+**Progress: 28 / 30 Fase selesai**

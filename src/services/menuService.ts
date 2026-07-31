@@ -29,7 +29,7 @@ const DEFAULT_MENUS: Omit<MenuConfig, "id">[] = [
     visible: true,
     showInTaskbar: true,
     order: 1,
-    isDefault: false,
+    isDefault: true,
   },
   {
     route: ROUTES.NOTIFICATION,
@@ -85,7 +85,21 @@ class MenuService {
         return await getCollection<MenuConfig>(itemsPath);
       }
 
-      return items.sort((a, b) => a.order - b.order);
+      // Normalisasi: pastikan field isDefault sesuai DEFAULT_MENUS
+      // untuk menangani dokumen lama yang dibuat sebelum field ini ditambahkan
+      const defaultMap = new Map(
+        DEFAULT_MENUS.map((m) => {
+          const id = MENU_IDS[m.route] ?? m.route.replace("/", "");
+          return [id, m.isDefault ?? false];
+        })
+      );
+      const normalized = items.map((item) =>
+        defaultMap.has(item.id)
+          ? { ...item, isDefault: defaultMap.get(item.id) }
+          : item
+      );
+
+      return normalized.sort((a, b) => a.order - b.order);
     } catch (error) {
       throw handleError(error);
     }
