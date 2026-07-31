@@ -1,4 +1,5 @@
 import { useMenuStore } from "@/store/menuStore";
+import { MenuConfig } from "@/types/menu";
 
 /**
  * Hook untuk membaca konfigurasi menu bottom navigation.
@@ -23,16 +24,19 @@ export function useMenuConfig() {
 }
 
 /**
- * Invalidasi cache menu — dipanggil saat admin menyimpan perubahan menu.
- * Langsung update store dengan data terbaru dari Firestore.
+ * Sinkronisasi cache menu dengan data terbaru.
+ * Dipanggil setelah admin add/delete/save agar BottomNavigation dan seluruh
+ * client app langsung reflect perubahan tanpa logout atau refetch Firestore
+ * (menghindari race condition eventual consistency).
+ */
+export function syncMenuCache(menus: MenuConfig[]) {
+  useMenuStore.getState().setMenus([...menus].sort((a, b) => a.order - b.order));
+}
+
+/**
+ * @deprecated Gunakan syncMenuCache() sebagai gantinya.
+ * Dibiarkan agar tidak ada TypeScript error pada pemanggil lama.
  */
 export async function invalidateMenuCache() {
-  const { menuService } = await import("@/services/menuService");
-  try {
-    const menus = await menuService.getMenus();
-    useMenuStore.getState().setMenus(menus);
-  } catch {
-    // fallback: clear agar AuthProvider fetch ulang saat next visit
-    useMenuStore.getState().clearMenus();
-  }
+  // no-op — caller sudah beralih ke syncMenuCache
 }

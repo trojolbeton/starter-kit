@@ -195,6 +195,8 @@ export const translations = {
     "admin.menus.deleteSuccess": "Menu berhasil dihapus",
     "admin.menus.deleteFail": "Gagal menghapus menu",
     "admin.menus.columnAction": "Aksi",
+    "admin.menus.iconShowMore": "Lihat lebih banyak",
+    "admin.menus.iconHide": "Sembunyikan",
 
     // Admin — Tambah User
     "admin.users.create.title": "Tambah Pengguna Baru",
@@ -407,6 +409,8 @@ export const translations = {
     "admin.menus.deleteSuccess": "Menu deleted successfully",
     "admin.menus.deleteFail": "Failed to delete menu",
     "admin.menus.columnAction": "Action",
+    "admin.menus.iconShowMore": "Show more",
+    "admin.menus.iconHide": "Hide",
 
     // Admin — Create User
     "admin.users.create.title": "Add New User",
