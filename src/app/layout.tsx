@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <head>
         {/* Link favicon eksplisit agar ThemeProvider bisa meng-update href-nya secara dinamis */}
         <link rel="icon" href="/favicon.ico" />

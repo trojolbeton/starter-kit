@@ -71,8 +71,6 @@ export default function MenusPage() {
         if (m.id !== id) return m;
         // Beranda selalu tampil, tidak bisa dinonaktifkan
         if (m.route === ROUTES.HOME) return m;
-        // Menu default tidak bisa dinonaktifkan
-        if (m.isDefault) return m;
         const newVisible = !m.visible;
         // Jika dinonaktifkan, otomatis matikan taskbar juga
         return { ...m, visible: newVisible, showInTaskbar: newVisible ? m.showInTaskbar : false };
@@ -310,10 +308,10 @@ export default function MenusPage() {
                   <td className="px-6 py-4 text-center">
                     <button
                       onClick={() => handleVisibleToggle(menu.id)}
-                      disabled={menu.route === ROUTES.HOME || menu.isDefault}
+                      disabled={menu.route === ROUTES.HOME}
                       className={[
                         "relative inline-flex h-5 w-9 flex-shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2",
-                        (menu.route === ROUTES.HOME || menu.isDefault)
+                        menu.route === ROUTES.HOME
                           ? "cursor-not-allowed opacity-70"
                           : "cursor-pointer",
                         menu.visible
@@ -326,8 +324,6 @@ export default function MenusPage() {
                       title={
                         menu.route === ROUTES.HOME
                           ? t("admin.menus.visibleHomeFixed")
-                          : menu.isDefault
-                          ? t("admin.menus.defaultTooltip")
                           : undefined
                       }
                     >
