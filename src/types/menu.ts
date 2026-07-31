@@ -13,8 +13,10 @@ export interface MenuConfig {
   labelEn: string;
   /** Nama icon — digunakan untuk render icon yang sudah didefinisikan */
   icon: MenuIcon;
-  /** Apakah menu tampil di bottom navigation dan quick menu */
+  /** Apakah menu tampil di quick menu beranda */
   visible: boolean;
+  /** Apakah menu tampil di bottom navigation (taskbar) */
+  showInTaskbar?: boolean;
   /** Urutan tampil (ascending) */
   order: number;
   /**

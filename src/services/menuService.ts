@@ -27,6 +27,7 @@ const DEFAULT_MENUS: Omit<MenuConfig, "id">[] = [
     labelEn: "Home",
     icon: "home",
     visible: true,
+    showInTaskbar: true,
     order: 1,
     isDefault: false,
   },
@@ -36,6 +37,7 @@ const DEFAULT_MENUS: Omit<MenuConfig, "id">[] = [
     labelEn: "Notifications",
     icon: "notification",
     visible: true,
+    showInTaskbar: true,
     order: 2,
     isDefault: true,
   },
@@ -45,6 +47,7 @@ const DEFAULT_MENUS: Omit<MenuConfig, "id">[] = [
     labelEn: "Profile",
     icon: "profile",
     visible: true,
+    showInTaskbar: true,
     order: 3,
     isDefault: true,
   },
@@ -54,6 +57,7 @@ const DEFAULT_MENUS: Omit<MenuConfig, "id">[] = [
     labelEn: "Settings",
     icon: "settings",
     visible: true,
+    showInTaskbar: true,
     order: 4,
     isDefault: true,
   },
@@ -140,7 +144,7 @@ class MenuService {
    */
   async updateMenu(
     id: string,
-    data: Pick<MenuConfig, "visible" | "order">
+    data: Pick<MenuConfig, "visible" | "order" | "showInTaskbar">
   ): Promise<void> {
     try {
       await updateDocument<MenuConfig>(itemsPath, id, data);
@@ -159,6 +163,7 @@ class MenuService {
         menus.map((menu) =>
           updateDocument<MenuConfig>(itemsPath, menu.id, {
             visible: menu.visible,
+            showInTaskbar: menu.showInTaskbar ?? false,
             order: menu.order,
           })
         )

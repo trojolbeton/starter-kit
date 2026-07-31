@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { menuService } from "@/services/menuService";
 import { syncMenuCache } from "@/hooks/useMenuConfig";
 import { MenuConfig, MenuIcon } from "@/types/menu";
+import { ROUTES } from "@/constants/routes";
 import { useAdminTranslation } from "@/hooks/useAdminTranslation";
 import { useToast } from "@/hooks/useToast";
 import { Spinner } from "@/components/ui/Spinner";
@@ -39,8 +40,8 @@ export default function MenusPage() {
   const [showAddModal, setShowAddModal] = useState(false);
   const [addForm, setAddForm] = useState<{
     labelId: string; labelEn: string; route: string;
-    icon: MenuIcon; order: number; visible: boolean;
-  }>({ labelId: "", labelEn: "", route: "/", icon: "home", order: 99, visible: true });
+    icon: MenuIcon; order: number; visible: boolean; showInTaskbar: boolean;
+  }>({ labelId: "", labelEn: "", route: "/", icon: "home", order: 99, visible: true, showInTaskbar: false });
   const [addSaving, setAddSaving] = useState(false);
   const [iconPickerOpen, setIconPickerOpen] = useState(false);
   const [showAllIcons, setShowAllIcons] = useState(false);
@@ -67,10 +68,43 @@ export default function MenusPage() {
   const handleVisibleToggle = (id: string) => {
     setMenus((prev) =>
       prev.map((m) => {
+        if (m.id !== id) return m;
+        // Beranda selalu tampil, tidak bisa dinonaktifkan
+        if (m.route === ROUTES.HOME) return m;
         // Menu default tidak bisa dinonaktifkan
-        if (m.id === id && m.isDefault) return m;
-        return m.id === id ? { ...m, visible: !m.visible } : m;
+        if (m.isDefault) return m;
+        const newVisible = !m.visible;
+        // Jika dinonaktifkan, otomatis matikan taskbar juga
+        return { ...m, visible: newVisible, showInTaskbar: newVisible ? m.showInTaskbar : false };
       })
+    );
+    setIsDirty(true);
+  };
+
+  const handleTaskbarToggle = (id: string) => {
+    const target = menus.find((m) => m.id === id);
+    if (!target) return;
+
+    // Beranda selalu tampil di taskbar, tidak bisa dinonaktifkan
+    if (target.route === ROUTES.HOME) return;
+
+    // Taskbar hanya bisa diaktifkan jika menu sudah tampil
+    if (!target.showInTaskbar && !target.visible) {
+      error(t("admin.menus.taskbarRequiresVisible"));
+      return;
+    }
+
+    // Jika akan mengaktifkan, cek batas maksimum 4
+    if (!target.showInTaskbar) {
+      const activeCount = menus.filter((m) => m.showInTaskbar).length;
+      if (activeCount >= 4) {
+        error(t("admin.menus.taskbarMaxError"));
+        return;
+      }
+    }
+
+    setMenus((prev) =>
+      prev.map((m) => (m.id === id ? { ...m, showInTaskbar: !m.showInTaskbar } : m))
     );
     setIsDirty(true);
   };
@@ -108,7 +142,7 @@ export default function MenusPage() {
       setMenus(updated);
       syncMenuCache(updated);
       setShowAddModal(false);
-      setAddForm({ labelId: "", labelEn: "", route: "/", icon: "home", order: 99, visible: true });
+      setAddForm({ labelId: "", labelEn: "", route: "/", icon: "home", order: 99, visible: true, showInTaskbar: false });
       setIconPickerOpen(false);
       setShowAllIcons(false);
       success(t("admin.menus.addSuccess"));
@@ -214,6 +248,9 @@ export default function MenusPage() {
                 <th className="w-24 px-6 py-3 text-center font-medium text-gray-500 dark:text-gray-400">
                   {t("admin.menus.columnVisible")}
                 </th>
+                <th className="w-28 px-6 py-3 text-center font-medium text-gray-500 dark:text-gray-400">
+                  {t("admin.menus.columnTaskbar")}
+                </th>
                 <th className="w-20 px-6 py-3 text-center font-medium text-gray-500 dark:text-gray-400">
                   {t("admin.menus.columnAction")}
                 </th>
@@ -273,8 +310,12 @@ export default function MenusPage() {
                   <td className="px-6 py-4 text-center">
                     <button
                       onClick={() => handleVisibleToggle(menu.id)}
+                      disabled={menu.route === ROUTES.HOME || menu.isDefault}
                       className={[
-                        "relative inline-flex h-5 w-9 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2",
+                        "relative inline-flex h-5 w-9 flex-shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2",
+                        (menu.route === ROUTES.HOME || menu.isDefault)
+                          ? "cursor-not-allowed opacity-70"
+                          : "cursor-pointer",
                         menu.visible
                           ? "bg-primary-600"
                           : "bg-gray-200 dark:bg-gray-700",
@@ -282,6 +323,13 @@ export default function MenusPage() {
                       role="switch"
                       aria-checked={menu.visible}
                       aria-label={`Toggle visibilitas menu ${menu.labelId}`}
+                      title={
+                        menu.route === ROUTES.HOME
+                          ? t("admin.menus.visibleHomeFixed")
+                          : menu.isDefault
+                          ? t("admin.menus.defaultTooltip")
+                          : undefined
+                      }
                     >
                       <span
                         className={[
@@ -292,9 +340,37 @@ export default function MenusPage() {
                     </button>
                   </td>
 
+                  {/* Taskbar toggle */}
+                  <td className="px-6 py-4 text-center">
+                    <button
+                      onClick={() => handleTaskbarToggle(menu.id)}
+                      disabled={menu.route === ROUTES.HOME}
+                      className={[
+                        "relative inline-flex h-5 w-9 flex-shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2",
+                        menu.route === ROUTES.HOME
+                          ? "cursor-not-allowed opacity-70"
+                          : "cursor-pointer",
+                        menu.showInTaskbar
+                          ? "bg-primary-600"
+                          : "bg-gray-200 dark:bg-gray-700",
+                      ].join(" ")}
+                      role="switch"
+                      aria-checked={!!menu.showInTaskbar}
+                      aria-label={`Toggle taskbar menu ${menu.labelId}`}
+                      title={menu.route === ROUTES.HOME ? t("admin.menus.taskbarHomeFixed") : undefined}
+                    >
+                      <span
+                        className={[
+                          "pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out",
+                          menu.showInTaskbar ? "translate-x-4" : "translate-x-0",
+                        ].join(" ")}
+                      />
+                    </button>
+                  </td>
+
                   {/* Delete action */}
                   <td className="px-6 py-4 text-center">
-                    {!menu.isDefault && (
+                    {!menu.isDefault && menu.route !== ROUTES.HOME && (
                       <button
                         onClick={() => setDeleteTarget(menu)}
                         className="rounded p-1 text-gray-400 transition-colors hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20"
@@ -430,7 +506,7 @@ export default function MenusPage() {
                 )}
               </div>
 
-              {/* Order + Visible */}
+              {/* Order + Visible + Taskbar */}
               <div className="flex gap-4">
                 <div className="flex-1">
                   <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -444,7 +520,7 @@ export default function MenusPage() {
                     className="mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
                   />
                 </div>
-                <div className="flex items-end pb-2">
+                <div className="flex flex-col items-start justify-end gap-2 pb-2">
                   <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
                     <input
                       type="checkbox"
@@ -453,6 +529,15 @@ export default function MenusPage() {
                       className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
                     />
                     {t("admin.menus.fieldVisible")}
+                  </label>
+                  <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
+                    <input
+                      type="checkbox"
+                      checked={addForm.showInTaskbar}
+                      onChange={(e) => setAddForm((f) => ({ ...f, showInTaskbar: e.target.checked }))}
+                      className="h-4 w-4 rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+                    />
+                    {t("admin.menus.fieldShowInTaskbar")}
                   </label>
                 </div>
               </div>

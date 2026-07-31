@@ -20,7 +20,7 @@ export const BottomNavigation = () => {
   // Saat hydration Zustand belum selesai (loading = true), tampilkan skeleton
   // agar layout tidak bergerak saat data tiba
   const visibleItems = !loading && menus
-    ? menus.filter((m) => m.visible).sort((a, b) => a.order - b.order).slice(0, 4)
+    ? menus.filter((m) => m.visible && m.showInTaskbar).sort((a, b) => a.order - b.order)
     : null;
 
   // Resolve label berdasarkan bahasa aktif
@@ -58,6 +58,10 @@ export const BottomNavigation = () => {
         </ul>
       </nav>
     );
+  }
+
+  if (visibleItems.length === 0) {
+    return null;
   }
 
   return (
