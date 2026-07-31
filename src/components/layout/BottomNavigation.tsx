@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/utils/cn";
 import { useMenuConfigContext } from "@/providers/MenuConfigProvider";
 import { useTranslation } from "@/hooks/useTranslation";
 import { MenuIconSvg } from "@/components/shared/MenuIconSvg";
+import { Spinner } from "@/components/ui/Spinner";
 import { MenuConfig } from "@/types/menu";
 
 // ─── Component ───────────────────────────────────────────────────────────────
@@ -14,8 +15,14 @@ import { MenuConfig } from "@/types/menu";
 
 export const BottomNavigation = () => {
   const pathname = usePathname();
+  const router = useRouter();
   const { menus, loading } = useMenuConfigContext();
   const { t } = useTranslation();
+  const [navigatingTo, setNavigatingTo] = useState<string | null>(null);
+
+  // navigating hanya aktif saat route tujuan belum menjadi pathname saat ini
+  const isNavigatingTo = (route: string) =>
+    navigatingTo === route && navigatingTo !== pathname;
 
   // Saat hydration Zustand belum selesai (loading = true), tampilkan skeleton
   // agar layout tidak bergerak saat data tiba
@@ -72,21 +79,31 @@ export const BottomNavigation = () => {
       <ul className="flex">
         {visibleItems.map((item) => {
           const isActive = pathname === item.route;
+          const isNavigating = isNavigatingTo(item.route);
           return (
             <li key={item.id} className="flex-1">
-              <Link
-                href={item.route}
+              <button
+                onClick={() => {
+                  if (!isActive && !isNavigating) {
+                    setNavigatingTo(item.route);
+                    router.push(item.route);
+                  }
+                }}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "flex flex-col items-center gap-1 py-2.5 text-xs transition-colors",
-                  isActive
+                  "flex w-full flex-col items-center gap-1 py-2.5 text-xs transition-colors",
+                  isActive || isNavigating
                     ? "text-primary-600"
                     : "text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
                 )}
               >
-                <MenuIconSvg icon={item.icon} className="h-6 w-6" />
+                {isNavigating ? (
+                  <Spinner size="sm" className="h-6 w-6" />
+                ) : (
+                  <MenuIconSvg icon={item.icon} className="h-6 w-6" />
+                )}
                 <span>{getLabel(item)}</span>
-              </Link>
+              </button>
             </li>
           );
         })}
